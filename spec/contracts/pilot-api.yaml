@@ -1,0 +1,170 @@
+openapi: 3.1.0
+info:
+  title: Prediktívna údržba – lokálny pilot
+  version: "2.0"
+servers:
+  - url: http://127.0.0.1:8000
+paths:
+  /measurements:
+    post:
+      operationId: submitPilotMeasurement
+      x-contract-id: C-01
+      summary: Vyhodnotiť nové meranie alebo zopakovať pôvodný výsledok
+      requestBody:
+        $ref: './openapi.yaml#/paths/~1measurements/post/requestBody'
+      responses:
+        '200':
+          $ref: './openapi.yaml#/paths/~1measurements/post/responses/200'
+        '201':
+          $ref: './openapi.yaml#/paths/~1measurements/post/responses/201'
+        '400':
+          $ref: './openapi.yaml#/paths/~1measurements/post/responses/400'
+        '404':
+          $ref: './openapi.yaml#/paths/~1measurements/post/responses/404'
+        '409':
+          $ref: './openapi.yaml#/paths/~1measurements/post/responses/409'
+        '413':
+          $ref: './openapi.yaml#/paths/~1measurements/post/responses/413'
+        '415':
+          $ref: './openapi.yaml#/paths/~1measurements/post/responses/415'
+        '422':
+          description: Meranie prekročilo fyzikálne maximum. Otvorí sa incident a meranie nevstúpi do BS-01.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [error]
+                properties:
+                  error: {const: implausible_measurement}
+  /api/state:
+    get:
+      operationId: readPilotState
+      x-contract-id: C-02
+      summary: Načítať stav piatich scenárov a históriu za obdobie
+      parameters:
+        - {name: device_id, in: query, schema: {type: string}}
+        - {name: from, in: query, schema: {type: string, format: date}}
+        - {name: to, in: query, schema: {type: string, format: date}}
+      responses:
+        '200':
+          description: Prehľad. Filter mení measurements, period_alerts, period_orders a metrics. Ostatné zoznamy sú prevádzkové prehľady.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [devices, measurements, alerts, period_alerts, period_orders, orders, incidents, reviews, proposals, configuration_log, workflow_log, metrics, period]
+                properties:
+                  devices: {$ref: '#/components/schemas/Records'}
+                  measurements: {$ref: '#/components/schemas/Records'}
+                  alerts: {$ref: '#/components/schemas/Records'}
+                  period_alerts: {$ref: '#/components/schemas/Records'}
+                  period_orders: {$ref: '#/components/schemas/Records'}
+                  orders: {$ref: '#/components/schemas/Records'}
+                  incidents: {$ref: '#/components/schemas/Records'}
+                  reviews: {$ref: '#/components/schemas/Records'}
+                  proposals: {$ref: '#/components/schemas/Records'}
+                  configuration_log: {$ref: '#/components/schemas/Records'}
+                  workflow_log: {$ref: '#/components/schemas/Records'}
+                  metrics: {type: object}
+                  period: {type: object, required: [from, to], properties: {from: {type: string, format: date}, to: {type: string, format: date}}}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+  /api/actions/{action}:
+    post:
+      operationId: applyWorkflowAction
+      x-contract-id: C-03
+      summary: Vykonať pracovný krok
+      description: Pracovné kroky, ich roly a povinné polia určuje x-actions. Telo JSON v UTF-8 má najviac 4096 bajtov.
+      parameters:
+        - name: action
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [assess, order_create, order_approve, order_decline, order_resubmit, order_start, order_complete, order_close, order_reopen, review_create, review_approve, incident_inspect, incident_report, incident_diagnose, incident_plan, incident_approve, incident_verify, proposal_create, proposal_design, proposal_approve, proposal_decline, proposal_install, proposal_sample, proposal_train, proposal_activate]
+        - name: X-Demo-Role
+          in: header
+          required: true
+          description: Simulovaná rola používateľa v lokálnom pilote.
+          schema: {type: string, enum: [operator, manager, technician]}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        '200':
+          description: Krok sa uložil aj s auditom.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: {type: [integer, string]}
+        '400': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '413': {$ref: '#/components/responses/Error'}
+        '415': {$ref: '#/components/responses/Error'}
+      x-actions:
+        assess: {role: operator, required: [alert_id, verdict, notes]}
+        order_create: {role: operator, required: [device_id, activity, findings, urgency, planned_minutes, shutdown], optional: [alert_id, supplies]}
+        order_approve: {role: manager, required: [id, scheduled_for, assignee], optional: [decision]}
+        order_decline: {role: manager, required: [id, outcome, decision]}
+        order_resubmit: {role: operator, required: [id, activity, urgency, scheduled_for]}
+        order_start: {role: operator, required: [id]}
+        order_complete: {role: operator, required: [id, performed, cause, downtime, failed], optional: [parts]}
+        order_close: {role: manager, required: [id, returned_to_service, decision]}
+        order_reopen: {role: manager, required: [id, decision]}
+        review_create: {role: technician, required: [date_from, date_to, operating_hours, notes, recommendation], optional: [device_id]}
+        review_approve: {role: manager, required: [id]}
+        incident_inspect: {role: operator, required: [id, inspection]}
+        incident_report: {role: operator, required: [id, report]}
+        incident_diagnose: {role: technician, required: [id, diagnosis]}
+        incident_plan: {role: technician, required: [id, repair_plan, shutdown]}
+        incident_approve: {role: manager, required: [id]}
+        incident_verify: {role: technician, required: [id, verification]}
+        proposal_create: {role: manager, required: [device_id, name, owner, reason], optional: [review_id]}
+        proposal_design: {role: technician, required: [id, sensor, installation, vibration_limit, physical_max, interval_seconds]}
+        proposal_approve: {role: manager, required: [id, scheduled_for]}
+        proposal_decline: {role: manager, required: [id, decision]}
+        proposal_install: {role: technician, required: [id]}
+        proposal_sample: {role: operator, required: [id, trial_reading]}
+        proposal_train: {role: technician, required: [id, training]}
+        proposal_activate: {role: manager, required: [id]}
+      x-field-types:
+        id: integer
+        review_id: integer
+        scheduled_for: date (YYYY-MM-DD)
+        date_from: date (YYYY-MM-DD)
+        date_to: date (YYYY-MM-DD)
+        planned_minutes: positive integer
+        downtime: nonnegative integer
+        shutdown: boolean
+        failed: boolean
+        returned_to_service: boolean
+        operating_hours: nonnegative number
+        vibration_limit: positive number in mm/s
+        physical_max: number above vibration_limit
+        interval_seconds: integer between 30 and 28800
+        trial_reading: number between zero and physical_max
+        verdict: [confirmed, dismissed]
+        urgency: [planned, urgent]
+        outcome: [declined, deferred]
+components:
+  responses:
+    Error:
+      description: Zápis alebo čítanie bolo odmietnuté. Telo obsahuje pomenovaný dôvod.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: {type: string}
+  schemas:
+    Records:
+      type: array
+      items: {type: object}

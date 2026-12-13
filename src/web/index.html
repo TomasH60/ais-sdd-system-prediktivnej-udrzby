@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17253d">
+  <title>Prediktívna údržba · HJ-Mechanical</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#bs01">
+      <span class="brand-icon" aria-hidden="true">⌁</span>
+      <span>HJ-Mechanical<small>Prediktívna údržba</small></span>
+    </a>
+    <p class="nav-caption">PRACOVNÝ PRIESTOR</p>
+    <nav id="nav" aria-label="Business scenáre">
+      <a href="#bs01"><span class="nav-icon" aria-hidden="true">⌁</span><span>Monitoring<small>BS-01 · Technický stav</small></span></a>
+      <a href="#bs02"><span class="nav-icon" aria-hidden="true">⚒</span><span>Servisné zásahy<small>BS-02 · Plán a realizácia</small></span></a>
+      <a href="#bs03"><span class="nav-icon" aria-hidden="true">▥</span><span>Vyhodnotenie<small>BS-03 · Účinnosť údržby</small></span></a>
+      <a href="#bs04"><span class="nav-icon" aria-hidden="true">◉</span><span>Výpadky merania<small>BS-04 · Diagnostika</small></span></a>
+      <a href="#bs05"><span class="nav-icon" aria-hidden="true">⊞</span><span>Konfigurácia<small>BS-05 · Zariadenia a limity</small></span></a>
+    </nav>
+    <div class="workspace"><span class="status-light"></span><span>Pilotná prevádzka<small>Lokálna demonštrácia</small></span></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="breadcrumb"><span>Prevádzka</span><span aria-hidden="true">/</span><strong id="crumb">Monitoring</strong></div>
+      <label class="role-control" for="role"><span class="avatar" aria-hidden="true">HJ</span><span>Rola v ukážke
+        <select id="role"><option value="operator">Výrobný pracovník</option><option value="manager">Vedúci spoločnosti</option><option value="technician">Technik dodávateľa</option></select>
+      </span></label>
+    </header>
+    <section class="content" id="content" aria-busy="true"><p>Načítavam prevádzkové údaje…</p></section>
+  </main>
+  <p class="toast" id="toast" role="status" hidden></p>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="action-form">
+      <header class="dialog-header"><h2 id="dialog-title"></h2><button class="close" type="button" aria-label="Zavrieť" id="close-dialog">×</button></header>
+      <div id="fields" class="fields"></div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <footer><button class="secondary" type="button" id="cancel-dialog">Zrušiť</button><button class="primary" type="submit" id="submit-dialog">Uložiť</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,17 @@
+@startuml
+title BS-01 – ArchiMate pohľad motivácie
+left to right direction
+rectangle "Vedúci spoločnosti (SH-01)" as Leader <<Stakeholder>>
+rectangle "Výrobní pracovníci (SH-02 až SH-04)" as Workers <<Stakeholder>>
+rectangle "Prevažne reaktívna údržba" as Driver <<Driver>>
+rectangle "Obmedziť neplánované prestoje (G-01)" as Goal <<Goal>>
+rectangle "Včasné rozpoznanie odchýlok (ABB-06)" as Capability <<Capability>>
+rectangle "Pracovník dostane podnet na preverenie stroja" as Outcome <<Outcome>>
+rectangle "Vyhodnocovať vibrácie a vytvárať upozornenia (R-01, R-02)" as Requirement <<Requirement>>
+Leader -- Goal : association
+Workers -- Outcome : association
+Driver --> Goal : influence
+Outcome ..|> Goal : realization
+Capability ..|> Outcome : realization
+Requirement ..|> Capability : realization
+@enduml

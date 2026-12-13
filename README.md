@@ -1,39 +1,47 @@
-# SDD – Systém prediktívnej údržby HJ-Mechanical
+# SDD – Prediktívna údržba HJ-Mechanical
 
-Implementovaný výsek **BS-01 – Včasné odhalenie zhoršeného technického stavu zariadenia** prijíma merania vibrácií, vyhodnotí ich podľa limitu konkrétneho stroja a uloží výsledok s prípadným upozornením. Opiera sa o [AIS.pdf](AIS.pdf), najmä § 5.2, a o kontrolné body A–E na slide 26 [prezentácie FIIT STU](SDD_FIIT_STU_architect_v4.pdf).
+Lokálny webový pilot v2.0 pokrýva päť business scenárov z [AIS.pdf](AIS.pdf), § 5.2–5.6. Scenáre zdieľajú jednu SQLite databázu a pracujú s rovnakými zariadeniami, meraniami, incidentmi a servisnými záznamami.
 
-| Kontrolný bod | Obsah |
+## Spustenie webového pilota
+
+Potrebuješ Python 3.11 alebo novší. Z koreňa priečinka spusti:
+
+```bash
+python3 -m src.app --port 8010
+```
+
+Otvor [http://127.0.0.1:8010](http://127.0.0.1:8010). Server nechaj bežať v termináli. Pri prvom spustení naplní súbor `pilot-v2.sqlite3` ukážkovými zariadeniami a meraniami. Zmeny zostanú uložené aj po reštarte. Na novú ukážku použi `--db nova-ukazka.sqlite3`. Prepínač `--empty` spustí databázu bez predvyplnených meraní.
+
+## Päť scenárov v rozhraní
+
+Rolu prepínaš vpravo hore. Obsluha, vedúci a technik majú odlišné pracovné kroky. Roly sú v pilote simulované.
+
+| Scenár | Čo preklikať |
 | --- | --- |
-| A – Framework | [Roly, šablóny, verzie a kontroly](spec/FRAMEWORK.md) |
-| B – Architecture Baseline | [Motivácia a user story](spec/motivation/bs-01.md), [hranice, kvalita a ArchiMate/UML pohľady](spec/architecture/README.md) |
-| C – Specification Baseline | [Požiadavky](spec/requirements/bs-01.yaml), [pravidlá](spec/domain/rules.yaml), [kontrakt API](spec/contracts/openapi.yaml), [scenáre](spec/scenarios/bs-01.yaml), [ADR](spec/decisions/), [trasovateľnosť](spec/traceability.yaml) |
-| D – Generated Slice | [Prompt v1.0](spec/prompts/P-01-baseline.md), [zachovaná v1.0](generated/baseline-v1.0/README.md), [výsledky testov](generated/GENERATION.md) |
-| E – Change Experiment | [Zmena CH-01 a jej dôkazy](generated/CHANGE-EXPERIMENT.md), [prompt zmeny](spec/prompts/P-02-change.md) |
+| **BS-01 · Monitoring** | Otvor existujúce upozornenie a ako obsluha zapíš zistenia a výsledok kontroly. Na overenie pravidla pridaj pre CNC Isel jedno meranie 3,0 mm/s a potom tri nové merania 5,0 mm/s pri limite 4,5 mm/s. |
+| **BS-02 · Servisné zásahy** | Z potvrdeného upozornenia navrhni zásah. Ako vedúci schváľ termín. Ako obsluha začni zásah a zapíš výsledok. Ako vedúci ho uzavri s rozhodnutím o návrate do výroby. |
+| **BS-03 · Vyhodnotenie** | Vyber zariadenie a obdobie. Ako technik ulož hodnotenie so zisteniami a odporúčaním. Ako vedúci ho schváľ a otvor požiadavku na zmenu konfigurácie. |
+| **BS-04 · Výpadky merania** | Simuluj nevierohodné meranie. Ako obsluha zapíš kontrolu a incident nahlás. Ako technik zapíš diagnózu a plán. Ak treba odstavenie, vedúci ho schváli. Po verifikácii pridaj platné meranie a skontroluj obnovenie. Server zároveň vyhodnocuje aj chýbajúce merania podľa intervalu zariadenia. |
+| **BS-05 · Konfigurácia** | Ako vedúci vytvor alebo použi požiadavku z BS-03. Ako technik navrhni parametre, ako vedúci ich schváľ a ako technik spusti skúšku. Ako obsluha over skúšobnú hodnotu, ako technik zapíš zaškolenie a ako vedúci aktivuj konfiguráciu. Nový limit sa použije na ďalšie merania a zmena sa zobrazí v histórii. |
 
-Priečinky `spec/`, `src/` a `tests/` obsahujú kandidáta **v1.1**. Pôvodný kandidát **v1.0** je spustiteľný zo snímky v `generated/`. Ukážkové limity sú predpoklady demonštrácie. Vlastníci požiadaviek a reviewer majú potvrdiť význam a schváliť baseline.
+Merania, práca servisu a rozhodnutia aktérov sa dajú predviesť lokálne. Pripojenie reálnych snímačov a produkčná autentifikácia sú ďalšou etapou pilotu.
 
-## Spustenie
+## SDD podľa prezentácie FIIT STU
 
-Stačí Python 3.11 alebo novší so štandardným modulom SQLite. Z koreňa priečinka spusti testy a potom server v samostatnom termináli.
+| Kontrolný bod | Artefakty |
+| --- | --- |
+| A · Framework | [Roly, šablóny, verzie a kontroly](spec/FRAMEWORK.md) |
+| B · Architecture Baseline | [Motivácia a príbehy BS-01 až BS-05](spec/motivation/pilot.md), [architektúra a diagramy](spec/architecture/README.md) |
+| C · Specification Baseline | [Pôvodné požiadavky BS-01](spec/requirements/bs-01.yaml), [požiadavky pilotu](spec/requirements/pilot.yaml), [pravidlá](spec/domain/pilot-rules.yaml), [OpenAPI](spec/contracts/pilot-api.yaml), [akceptačné scenáre](spec/scenarios/pilot.yaml), [ADR](spec/decisions/), [trasovateľnosť](spec/traceability.yaml) |
+| D · Generated Slice | [Prompt v2.0](spec/prompts/P-03-pilot.md), [implementácia](src/app.py), [akceptačné testy](tests/test_pilot.py), [dôkaz generovania](generated/GENERATION.md) |
+| E · Change Experiment | [Zmena CH-01](generated/CHANGE-EXPERIMENT.md), [prompt zmeny](spec/prompts/P-02-change.md), [pôvodný kandidát v1.0](generated/baseline-v1.0/README.md) |
+
+Princíp tretej nadlimitnej hodnoty z experimentu CH-01 používa aj webový pilot. Pôvodný samostatný endpoint sa dá spustiť príkazom `python3 -m src.bs01 --config generated/demo-devices.json --db demo-v1.1.sqlite3`.
+
+## Overenie
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 -m src.bs01 --config generated/demo-devices.json --db demo-v1.1.sqlite3
 ```
 
-Druhý terminál odošle štyri nové merania s hodnotou 5.0 mm/s pri limite 4.5 mm/s. Pri opakovaní ukážky spusti server s novým súborom databázy.
-
-```bash
-for i in 1 2 3 4; do
-  curl -sS -X POST http://127.0.0.1:8000/measurements \
-    -H 'Content-Type: application/json' \
-    -d "{\"measurement_id\":\"M-$i\",\"device_id\":\"CNC-ISEL\",\"measured_at\":\"2026-12-13T10:00:0${i}Z\",\"vibration_mm_s\":5.0}"
-  printf '\n'
-done
-```
-
-Všetky štyri odpovede pri prvom uložení majú HTTP 201 a `above_limit: true`. Iba tretia má objekt `alert`. Ostatné majú `alert: null`. Identické opakovanie vráti HTTP 200 s pôvodným výsledkom.
-
-Diagramy majú editovateľné zdroje PlantUML v [spec/architecture](spec/architecture/README.md).
-# ais-sdd-system-prediktivnej-udrzby
-# ais-sdd-system-prediktivnej-udrzby
+Výsledky sú v [dôkazoch generovania](generated/GENERATION.md). Význam pilotných limitov a schválenie baseline overujú vlastníci požiadaviek podľa [rámca SDD](spec/FRAMEWORK.md).

@@ -1,0 +1,30 @@
+test_http_error_responses (test_bs01.HTTPTests.test_http_error_responses) ... 127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /measurements HTTP/1.1" 400 -
+127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /measurements HTTP/1.1" 413 -
+127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /measurements HTTP/1.1" 415 -
+127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /other HTTP/1.1" 404 -
+127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /measurements HTTP/1.1" 404 -
+127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /measurements HTTP/1.1" 201 -
+127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /measurements HTTP/1.1" 409 -
+ok
+test_http_success_and_replay (test_bs01.HTTPTests.test_http_success_and_replay) ... 127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /measurements HTTP/1.1" 201 -
+127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /measurements HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /measurements HTTP/1.1" 201 -
+127.0.0.1 - - [13/Dec/2026 16:40:32] "POST /measurements HTTP/1.1" 201 -
+ok
+test_loopback_binding (test_bs01.HTTPTests.test_loopback_binding) ... ok
+test_alert_matches_trigger (test_bs01.MeasurementTests.test_alert_matches_trigger) ... ok
+test_at_or_below_limit (test_bs01.MeasurementTests.test_at_or_below_limit) ... ok
+test_concurrent_retries (test_bs01.MeasurementTests.test_concurrent_retries) ... ok
+test_device_specific_limits (test_bs01.MeasurementTests.test_device_specific_limits) ... ok
+test_duplicate_and_conflict_after_restart (test_bs01.MeasurementTests.test_duplicate_and_conflict_after_restart) ... ok
+test_invalid_measurement (test_bs01.MeasurementTests.test_invalid_measurement) ... ok
+test_unknown_device (test_bs01.MeasurementTests.test_unknown_device) ... ok
+test_alert_only_on_third_in_arrival_order (test_change_experiment.ChangeExperimentTests.test_alert_only_on_third_in_arrival_order) ... ok
+test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) ... ok
+test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) ... ok
+test_series_survives_restart (test_change_experiment.ChangeExperimentTests.test_series_survives_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.925s
+
+OK

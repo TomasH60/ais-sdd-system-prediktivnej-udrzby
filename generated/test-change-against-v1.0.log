@@ -1,0 +1,152 @@
+test_alert_only_on_third_in_arrival_order (test_change_experiment.ChangeExperimentTests.test_alert_only_on_third_in_arrival_order) ... 
+  test_alert_only_on_third_in_arrival_order (test_change_experiment.ChangeExperimentTests.test_alert_only_on_third_in_arrival_order) (measurement_id='M-1') ... FAIL
+  test_alert_only_on_third_in_arrival_order (test_change_experiment.ChangeExperimentTests.test_alert_only_on_third_in_arrival_order) (measurement_id='M-2') ... FAIL
+  test_alert_only_on_third_in_arrival_order (test_change_experiment.ChangeExperimentTests.test_alert_only_on_third_in_arrival_order) (measurement_id='M-4') ... FAIL
+test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) ... 
+  test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=1, vibration=5) ... FAIL
+  test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=2, vibration=5) ... FAIL
+  test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=4, vibration=5) ... FAIL
+  test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=5, vibration=5) ... FAIL
+  test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=7, vibration=5) ... FAIL
+  test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=9, vibration=5) ... FAIL
+  test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=10, vibration=5) ... FAIL
+test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) ... 
+  test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) (measurement=1) ... FAIL
+  test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) (measurement=2) ... FAIL
+  test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) (measurement=3) ... FAIL
+  test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) (measurement=4) ... FAIL
+test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) ... FAIL
+test_series_survives_restart (test_change_experiment.ChangeExperimentTests.test_series_survives_restart) ... FAIL
+
+======================================================================
+FAIL: test_alert_only_on_third_in_arrival_order (test_change_experiment.ChangeExperimentTests.test_alert_only_on_third_in_arrival_order) (measurement_id='M-1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 39, in test_alert_only_on_third_in_arrival_order
+    self.assertEqual(result["alert"] is not None, expected_alert)
+AssertionError: True != False
+
+======================================================================
+FAIL: test_alert_only_on_third_in_arrival_order (test_change_experiment.ChangeExperimentTests.test_alert_only_on_third_in_arrival_order) (measurement_id='M-2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 39, in test_alert_only_on_third_in_arrival_order
+    self.assertEqual(result["alert"] is not None, expected_alert)
+AssertionError: True != False
+
+======================================================================
+FAIL: test_alert_only_on_third_in_arrival_order (test_change_experiment.ChangeExperimentTests.test_alert_only_on_third_in_arrival_order) (measurement_id='M-4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 39, in test_alert_only_on_third_in_arrival_order
+    self.assertEqual(result["alert"] is not None, expected_alert)
+AssertionError: True != False
+
+======================================================================
+FAIL: test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=1, vibration=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 48, in test_at_or_below_limit_resets_series
+    self.assertEqual(result["alert"] is not None, number in (6, 11))
+AssertionError: True != False
+
+======================================================================
+FAIL: test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=2, vibration=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 48, in test_at_or_below_limit_resets_series
+    self.assertEqual(result["alert"] is not None, number in (6, 11))
+AssertionError: True != False
+
+======================================================================
+FAIL: test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=4, vibration=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 48, in test_at_or_below_limit_resets_series
+    self.assertEqual(result["alert"] is not None, number in (6, 11))
+AssertionError: True != False
+
+======================================================================
+FAIL: test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=5, vibration=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 48, in test_at_or_below_limit_resets_series
+    self.assertEqual(result["alert"] is not None, number in (6, 11))
+AssertionError: True != False
+
+======================================================================
+FAIL: test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=7, vibration=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 48, in test_at_or_below_limit_resets_series
+    self.assertEqual(result["alert"] is not None, number in (6, 11))
+AssertionError: True != False
+
+======================================================================
+FAIL: test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=9, vibration=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 48, in test_at_or_below_limit_resets_series
+    self.assertEqual(result["alert"] is not None, number in (6, 11))
+AssertionError: True != False
+
+======================================================================
+FAIL: test_at_or_below_limit_resets_series (test_change_experiment.ChangeExperimentTests.test_at_or_below_limit_resets_series) (measurement=10, vibration=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 48, in test_at_or_below_limit_resets_series
+    self.assertEqual(result["alert"] is not None, number in (6, 11))
+AssertionError: True != False
+
+======================================================================
+FAIL: test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) (measurement=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 57, in test_series_isolated_and_ignores_rejected_or_replayed_requests
+    self.assertIsNone(result["alert"])
+AssertionError: {'alert_id': 'alert-M-1', 'measurement_id': 'M-1', 'device_id': 'CNC-ISEL', 'measured_at': '2026-12-13T10:00:01Z', 'vibration_mm_s': 5.0, 'limit_mm_s': 4.5, 'description': 'Vibrácie prekročili nakonfigurovaný limit zariadenia.', 'recommendation': 'Preverte stav zariadenia a zaznamenajte zistenia.'} is not None
+
+======================================================================
+FAIL: test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) (measurement=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 57, in test_series_isolated_and_ignores_rejected_or_replayed_requests
+    self.assertIsNone(result["alert"])
+AssertionError: {'alert_id': 'alert-M-2', 'measurement_id': 'M-2', 'device_id': 'CNC-KONNECNY', 'measured_at': '2026-12-13T10:00:02Z', 'vibration_mm_s': 8.0, 'limit_mm_s': 7.0, 'description': 'Vibrácie prekročili nakonfigurovaný limit zariadenia.', 'recommendation': 'Preverte stav zariadenia a zaznamenajte zistenia.'} is not None
+
+======================================================================
+FAIL: test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) (measurement=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 57, in test_series_isolated_and_ignores_rejected_or_replayed_requests
+    self.assertIsNone(result["alert"])
+AssertionError: {'alert_id': 'alert-M-3', 'measurement_id': 'M-3', 'device_id': 'CNC-ISEL', 'measured_at': '2026-12-13T10:00:03Z', 'vibration_mm_s': 5.0, 'limit_mm_s': 4.5, 'description': 'Vibrácie prekročili nakonfigurovaný limit zariadenia.', 'recommendation': 'Preverte stav zariadenia a zaznamenajte zistenia.'} is not None
+
+======================================================================
+FAIL: test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests) (measurement=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 57, in test_series_isolated_and_ignores_rejected_or_replayed_requests
+    self.assertIsNone(result["alert"])
+AssertionError: {'alert_id': 'alert-M-4', 'measurement_id': 'M-4', 'device_id': 'CNC-KONNECNY', 'measured_at': '2026-12-13T10:00:04Z', 'vibration_mm_s': 8.0, 'limit_mm_s': 7.0, 'description': 'Vibrácie prekročili nakonfigurovaný limit zariadenia.', 'recommendation': 'Preverte stav zariadenia a zaznamenajte zistenia.'} is not None
+
+======================================================================
+FAIL: test_series_isolated_and_ignores_rejected_or_replayed_requests (test_change_experiment.ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 68, in test_series_isolated_and_ignores_rejected_or_replayed_requests
+    self.assertIsNone(replayed["alert"])
+AssertionError: {'alert_id': 'alert-M-1', 'measurement_id': 'M-1', 'device_id': 'CNC-ISEL', 'measured_at': '2026-12-13T10:00:01Z', 'vibration_mm_s': 5.0, 'limit_mm_s': 4.5, 'description': 'Vibrácie prekročili nakonfigurovaný limit zariadenia.', 'recommendation': 'Preverte stav zariadenia a zaznamenajte zistenia.'} is not None
+
+======================================================================
+FAIL: test_series_survives_restart (test_change_experiment.ChangeExperimentTests.test_series_survives_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_change_experiment.py", line 82, in test_series_survives_restart
+    self.assertIsNone(restarted.evaluate(reading(4))[1]["alert"])
+AssertionError: {'alert_id': 'alert-M-4', 'measurement_id': 'M-4', 'device_id': 'CNC-ISEL', 'measured_at': '2026-12-13T10:00:04Z', 'vibration_mm_s': 5.0, 'limit_mm_s': 4.5, 'description': 'Vibrácie prekročili nakonfigurovaný limit zariadenia.', 'recommendation': 'Preverte stav zariadenia a zaznamenajte zistenia.'} is not None
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.373s
+
+FAILED (failures=16)

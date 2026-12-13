@@ -1,0 +1,9 @@
+id: R-XX
+title: Názov požiadavky
+statement: Pozorovateľné správanie alebo merateľné kritérium.
+owner: Doménový analytik
+source: G-XX
+priority: must
+status: proposed
+version: "1.0"
+acceptance: [AC-XX]

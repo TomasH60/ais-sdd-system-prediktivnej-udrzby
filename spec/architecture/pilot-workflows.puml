@@ -1,0 +1,37 @@
+@startuml
+title Pilot v2.0 – prepojenie business scenárov
+start
+:BS-01 Prijať meranie a pri treťom prekročení vytvoriť upozornenie;
+:Obsluha zapíše posúdenie;
+if (Je potrebná údržba?) then (áno)
+  :BS-02 Predložiť návrh zásahu;
+  if (Vedúci schválil?) then (áno)
+    :Vykonať zásah a zaevidovať výsledok;
+    :Rozhodnúť o návrate do výroby;
+  else (nie)
+    :Zapísať rozhodnutie a dôvod;
+  endif
+endif
+:BS-03 Porovnať upozornenia a zásahy;
+if (Treba zmeniť monitorovanie?) then (áno)
+  :Schváliť hodnotenie;
+  :BS-05 Navrhnúť a schváliť konfiguráciu;
+  :Overiť skúšku a zapísať zaškolenie;
+  :Aktivovať a auditovať konfiguráciu;
+endif
+stop
+@enduml
+
+@startuml
+title BS-04 – životný cyklus výpadku
+[*] --> Otvoreny : prekročený interval / nevierohodný údaj
+Otvoreny --> Skontrolovany : kontrola obsluhy
+Skontrolovany --> Nahlaseny
+Nahlaseny --> Diagnostikovany
+Diagnostikovany --> Naplanovany
+Naplanovany --> Schvaleny : ak zásah vyžaduje odstavenie
+Naplanovany --> Overovanie : bez odstavenia
+Schvaleny --> Overovanie
+Overovanie --> Obnoveny : prvé platné meranie
+Obnoveny --> [*]
+@enduml

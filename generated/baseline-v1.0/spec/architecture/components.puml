@@ -1,0 +1,16 @@
+@startuml
+title BS-01 – UML komponenty a hranice
+component "Snímač / zberná brána\n(v ukážke HTTP klient)" as Gateway
+package "Lokálny výsek BS-01" {
+  component "Príjem meraní\nPOST /measurements (C-01)" as API
+  component "Vyhodnotenie vibrácií a vznik upozornenia" as Evaluation
+  artifact "Konfigurácia limitov podľa zariadenia" as Config
+  database "SQLite – merania a výsledky" as Store
+}
+component "Webové rozhranie a posúdenie upozornení\n(nadväzujúca časť AIS)" as Web
+Gateway --> API : JSON
+API --> Evaluation
+Evaluation ..> Config
+Evaluation --> Store
+Web ..> Evaluation : cieľové napojenie
+@enduml

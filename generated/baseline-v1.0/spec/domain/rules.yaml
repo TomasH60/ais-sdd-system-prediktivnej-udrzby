@@ -1,0 +1,14 @@
+version: "1.0"
+rules:
+  - id: BR-01
+    statement: Meranie musí obsahovať platné ID, zariadenie, reálny dátum a čas v UTC a konečnú nezápornú hodnotu vibrácií v mm/s. Pri neplatnom meraní alebo neznámom zariadení nevznikne záznam.
+    requirements: [R-01]
+  - id: BR-02
+    statement: Vyhodnoť prekročenie ako vibration_mm_s > limit_mm_s, pričom limit je kladný a konfiguruje sa pre jednotlivé zariadenia. Rovnosť je v limite.
+    requirements: [R-01]
+  - id: BR-03
+    statement: Každé nové nadlimitné meranie vytvorí jedno upozornenie. Pri meraní v limite je alert null. Identifikátor upozornenia je alert- a ID spúšťacieho merania.
+    requirements: [R-02]
+  - id: BR-04
+    statement: Identické opakovanie vráti pôvodný výsledok aj po reštarte. Rovnaké ID s odlišným obsahom je konflikt. Meranie a výsledok sa uložia spolu v jednej transakcii.
+    requirements: [R-03, NFR-01]

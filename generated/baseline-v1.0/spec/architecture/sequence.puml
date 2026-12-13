@@ -1,0 +1,28 @@
+@startuml
+title BS-01 v1.0 – UML sekvencia spracovania
+actor "Zberná brána / klient" as Gateway
+participant "HTTP API (C-01)" as API
+participant "Vyhodnotenie" as Service
+database "SQLite" as Store
+Gateway -> API : POST /measurements
+API -> Service : dekódovanie JSON, kontrola polí
+alt neplatný vstup
+  Service --> API : 400 invalid_measurement
+else platné meranie
+  Service -> Store : začni transakciu a načítaj podľa measurement_id
+  alt už prijaté ID
+    Service -> Store : porovnaj obsah, uzavri transakciu
+    Service --> API : 200 pôvodný výsledok / 409 konflikt
+  else nové ID
+    alt neznáme zariadenie
+      Service -> Store : ukonči transakciu bez zápisu
+      Service --> API : 404 unknown_device
+    else známe zariadenie
+      Service -> Service : vyhodnoť limit (BR-02)\na pri prekročení vytvor upozornenie (BR-03)
+      Service -> Store : ulož meranie aj výsledok, potvrď transakciu
+      Service --> API : 201 výsledok
+    end
+  end
+end
+API --> Gateway : stav a JSON
+@enduml

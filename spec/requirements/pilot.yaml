@@ -1,0 +1,74 @@
+version: "2.0"
+requirements:
+  - id: R-04
+    title: Posúdenie stavu zariadenia
+    statement: Obsluha zobrazí meranie s upozornením a uloží potvrdenie alebo vyvrátenie odchýlky so zisteniami.
+    owner: Doménový analytik BS-01
+    source: G-01
+    reference: AIS.pdf § 5.2.6–5.2.9
+    priority: must
+    status: proposed
+    acceptance: [AC-14]
+  - id: R-05
+    title: Návrh a schvaľovanie servisného zásahu
+    statement: Obsluha vytvorí návrh. Vedúci nastaví termín a zodpovednosť alebo návrh zamietne či odloží s dôvodom. Obsluha môže upravený návrh predložiť znovu.
+    owner: Doménový analytik BS-02
+    source: G-02
+    reference: AIS.pdf § 5.3.5–5.3.9
+    priority: must
+    status: proposed
+    acceptance: [AC-15, AC-16]
+  - id: R-06
+    title: Realizácia a uzavretie zásahu
+    statement: Obsluha po schválení zaeviduje opravu, príčinu, diely a odstávku. Vedúci rozhodne o návrate do výroby a uzavrie zásah alebo ho vráti na ďalšiu opravu.
+    owner: Doménový analytik BS-02
+    source: G-02
+    reference: AIS.pdf § 5.3.6–5.3.9
+    priority: must
+    status: proposed
+    acceptance: [AC-15, AC-16]
+  - id: R-07
+    title: História a vyhodnotenie údržby
+    statement: Technik filtruje údaje podľa zariadenia a obdobia, dohľadá merania spojené s upozorneniami a zásahmi, uloží zistenia a návrh zmeny. Vedúci hodnotenie schváli.
+    owner: Doménový analytik BS-03
+    source: G-03
+    reference: AIS.pdf § 5.4.5–5.4.9
+    priority: must
+    status: proposed
+    acceptance: [AC-17, AC-20]
+  - id: R-08
+    title: Detekcia a evidencia výpadku
+    statement: Aplikácia vyhľadá chýbajúce alebo fyzikálne nevierohodné merania a zaeviduje incident s intervalom, kontrolou, diagnózou, plánom a obnovou.
+    owner: Doménový analytik BS-04
+    source: G-04
+    reference: AIS.pdf § 5.5.5–5.5.9
+    priority: must
+    status: proposed
+    acceptance: [AC-18, AC-19]
+  - id: R-09
+    title: Riadená konfigurácia monitorovania
+    statement: Vedúci schváli nové zariadenie alebo zmenu pravidiel. Technik zadá nastavenia a zaškolenie, obsluha overí skúšku a vedúci aktivuje zmenu po splnení podmienok.
+    owner: Doménový analytik BS-05
+    source: G-05
+    reference: AIS.pdf § 5.6.5–5.6.9
+    priority: must
+    status: proposed
+    acceptance: [AC-20, AC-21]
+  - id: NFR-03
+    title: Role, stavové prechody a audit
+    statement: Každý pracovný krok overí rolu a predchádzajúci stav na serveri a úspešné rozhodnutie zaeviduje v spoločnej databáze. Aktivácia zaznamená pôvodné aj nové hodnoty.
+    owner: Softvérový architekt
+    source: G-05
+    reference: AIS.pdf § 5.3.9 a § 5.6.9
+    priority: must
+    status: proposed
+    acceptance: [AC-16, AC-20, AC-22]
+  - id: NFR-04
+    title: Webové rozhranie pre päť scenárov
+    statement: Lokálne rozhranie sprístupní päť scenárov z jednej navigácie, spoločné dáta a ovládanie zodpovedajúcich pracovných krokov.
+    owner: Softvérový architekt
+    source: G-01
+    reference: AIS.pdf § 5.2–5.6 a § 6.12
+    priority: must
+    status: proposed
+    acceptance: [AC-22]

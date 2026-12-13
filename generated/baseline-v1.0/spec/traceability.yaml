@@ -1,0 +1,48 @@
+version: "1.0"
+goal: G-01
+user_story: US-01
+business_scenario: BS-01
+source_documents:
+  - AIS.pdf § 5.2, § 6.11–6.13 a § 8.1
+  - SDD_FIIT_STU_architect_v4.pdf slidy 18–27
+requirements:
+  R-01:
+    rules: [BR-01, BR-02]
+    decisions: [ADR-01]
+    models: [architecture/components.puml, architecture/sequence.puml]
+    contracts: [C-01]
+    acceptance: [AC-01, AC-03, AC-04, AC-05, AC-08]
+  R-02:
+    rules: [BR-03]
+    decisions: [ADR-01]
+    models: [architecture/motivation.puml, architecture/sequence.puml]
+    contracts: [C-01]
+    acceptance: [AC-01, AC-02]
+  R-03:
+    rules: [BR-04]
+    decisions: [ADR-02]
+    models: [architecture/sequence.puml]
+    contracts: [C-01]
+    acceptance: [AC-06, AC-07, AC-08]
+  NFR-01:
+    rules: [BR-04]
+    decisions: [ADR-02]
+    models: [architecture/sequence.puml]
+    contracts: [C-01]
+    acceptance: [AC-06, AC-07]
+  NFR-02:
+    rules: []
+    decisions: [ADR-02]
+    models: [architecture/components.puml]
+    contracts: [C-01]
+    acceptance: [AC-09]
+acceptance_tests:
+  AC-01: [tests/test_bs01.py::MeasurementTests.test_at_or_below_limit]
+  AC-02: [tests/test_bs01.py::MeasurementTests.test_alert_matches_trigger, tests/test_bs01.py::MeasurementTests.test_each_exceedance_emits_alert]
+  AC-03: [tests/test_bs01.py::MeasurementTests.test_invalid_measurement]
+  AC-04: [tests/test_bs01.py::MeasurementTests.test_unknown_device]
+  AC-05: [tests/test_bs01.py::MeasurementTests.test_device_specific_limits]
+  AC-06: [tests/test_bs01.py::MeasurementTests.test_duplicate_and_conflict_after_restart]
+  AC-07: [tests/test_bs01.py::MeasurementTests.test_concurrent_retries]
+  AC-08: [tests/test_bs01.py::HTTPTests.test_http_success_and_replay, tests/test_bs01.py::HTTPTests.test_http_error_responses]
+  AC-09: [tests/test_bs01.py::HTTPTests.test_loopback_binding]

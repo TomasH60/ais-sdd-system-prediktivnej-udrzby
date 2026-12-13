@@ -1,0 +1,47 @@
+version: "2.0"
+scenarios:
+  - id: AC-14
+    business_scenario: BS-01
+    given: Tri nové nadlimitné merania vytvorili upozornenie.
+    when: Obsluha potvrdí odchýlku a zapíše zistenia.
+    then: Upozornenie ukazuje spúšťacie meranie a uložené posúdenie. Pokus o druhé posúdenie je konflikt.
+  - id: AC-15
+    business_scenario: BS-02
+    given: Existuje potvrdené upozornenie.
+    when: Obsluha navrhne zásah, vedúci ho schváli, obsluha zapíše výsledok a vedúci potvrdí návrat do výroby.
+    then: Uzavretý príkaz odkazuje na upozornenie a uchová výsledok, príčinu, odstávku a rozhodnutie.
+  - id: AC-16
+    business_scenario: BS-02
+    given: Obsluha predložila návrh bez upozornenia.
+    when: Obsluha skúsi schváliť zásah alebo ho začať pred schválením. Vedúci návrh odloží s dôvodom a obsluha ho neskôr predloží znova.
+    then: Zakázané kroky sa odmietnu a upravený návrh sa vráti do stavu na schválenie.
+  - id: AC-17
+    business_scenario: BS-03
+    given: V období evidujeme potvrdené upozornenie a dve urgentné opravy po 60 minút, jednu bez upozornenia.
+    when: Technik uloží hodnotenie pre 200 prevádzkových hodín a vedúci ho schváli.
+    then: Hodnotenie uchová 100 percent potvrdených upozornení, jednu poruchu bez upozornenia a 60 minút odstávky na 100 hodín. Filter iného zariadenia nevráti tieto záznamy.
+  - id: AC-18
+    business_scenario: BS-04
+    given: Zariadenie prekročilo interval príjmu meraní.
+    when: Kontrola sa vykoná dvakrát, obsluha incident nahlási, technik naplánuje opravu s odstavením a vedúci ju schváli. Po verifikácii príde platné meranie.
+    then: Existuje jediný incident s časom výpadku a obnovy. Overenie pred schválením odstavenia je neplatné.
+  - id: AC-19
+    business_scenario: BS-04
+    given: Fyzikálne maximum zariadenia je 50 mm/s.
+    when: Príde meranie 51 mm/s.
+    then: Systém otvorí incident a meranie nevytvorí platné meranie ani upozornenie v BS-01.
+  - id: AC-20
+    business_scenario: BS-05
+    given: Vedúci schválil hodnotenie odporúčajúce zvýšenie limitu zo 4.5 na 6.0 mm/s.
+    when: Návrh prejde skúškou, zaškolením, aktiváciou a reštartom.
+    then: Hodnota 5.0 mm/s je v novom limite. Audit obsahuje autora, čas, dôvod, pôvodnú hodnotu a novú hodnotu.
+  - id: AC-21
+    business_scenario: BS-05
+    given: Existuje návrh na zaradenie zariadenia LIS-01.
+    when: Meranie sa odošle pred aktiváciou a neskôr po schválení, skúške, zaškolení a aktivácii.
+    then: Prevádzkové meranie sa prijme až po aktivácii.
+  - id: AC-22
+    business_scenario: [BS-01, BS-02, BS-03, BS-04, BS-05]
+    given: Lokálny server v2.0 počúva na 127.0.0.1.
+    when: Klient otvorí webový vstup, zdroje, stav a skúsi vykonať pracovný zápis pod nesprávnou rolou.
+    then: Server sprístupní rozhranie s piatimi položkami navigácie a stav. Zápis pre neoprávnenú rolu vráti HTTP 403.

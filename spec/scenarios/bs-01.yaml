@@ -1,0 +1,57 @@
+version: "1.1"
+defaults:
+  limits_mm_s: {CNC-ISEL: 4.5, CNC-KONNECNY: 7.0}
+  initial_state: Prázdna databáza pre každý scenár.
+scenarios:
+  - id: AC-01
+    given: CNC-ISEL má limit 4.5 mm/s.
+    when: Prídu nové merania 0.0, 4.0 a 4.5 mm/s.
+    then: Každé vráti 201, above_limit false a alert null.
+  - id: AC-02
+    given: CNC-ISEL má limit 4.5 mm/s.
+    when: Prídu tri nové platné merania s hodnotou 5.0 mm/s.
+    then: Tretie meranie vráti 201 a upozornenie s konkrétnym meraním, zariadením, časom, hodnotou, limitom, popisom a odporúčaním.
+  - id: AC-03
+    given: CNC-ISEL je nakonfigurované.
+    when: Príde meranie s neplatným ID, zápornou či nekonečnou hodnotou, logickým typom, dátumom mimo kalendára, časom mimo formátu alebo neznámym poľom.
+    then: Vráti sa 400 invalid_measurement. Databáza zostane prázdna.
+  - id: AC-04
+    given: Evidované sú iba dve zariadenia z ukážkovej konfigurácie.
+    when: Príde inak platné meranie pre UNKNOWN.
+    then: Vráti sa 404 unknown_device a rovnaké ID možno následne použiť pre platné meranie známeho zariadenia.
+  - id: AC-05
+    given: CNC-ISEL má limit 4.5 a CNC-KONNECNY limit 7.0 mm/s.
+    when: Obe zariadenia pošlú po jednom meraní 5.0 mm/s.
+    then: Iba CNC-ISEL má above_limit true.
+  - id: AC-06
+    given: Systém spracoval meranie a následne sa reštartoval.
+    when: Klient pošle pôvodný obsah a potom zmenenú hodnotu pod rovnakým ID.
+    then: Identické opakovanie vráti 200 s pôvodným výsledkom a zmenená hodnota vráti 409 bez zmeny uloženého výsledku.
+  - id: AC-07
+    given: Meranie ešte nebolo zaznamenané.
+    when: Prídu dve súbežné identické požiadavky.
+    then: Systém vráti jeden výsledok 201 a jeden 200 s rovnakým telom odpovede.
+  - id: AC-08
+    given: HTTP server počúva na loopback.
+    when: Klient pošle platné a opakované meranie, poškodené JSON, príliš veľké telo, nesprávny typ obsahu, neznáme zariadenie alebo konfliktné meranie.
+    then: C-01 vráti zodpovedajúce HTTP stavy 201, 200, 400, 413, 415, 404 a 409 s JSON odpoveďou.
+  - id: AC-09
+    given: Inštancia ukážkového HTTP servera je spustená.
+    when: Test zistí jej viazanú adresu.
+    then: Adresa je 127.0.0.1.
+  - id: AC-10
+    given: CNC-ISEL má limit 4.5 mm/s.
+    when: Prídu štyri nové nadlimitné merania. Čas druhého merania je starší než čas prvého.
+    then: Všetky majú above_limit true a upozornenie vytvorí iba tretie prijaté meranie.
+  - id: AC-11
+    given: CNC-ISEL má dve nadlimitné merania.
+    when: Príde meranie presne na limite alebo pod limitom a potom tri nové prekročenia.
+    then: Upozornenie vznikne až pri treťom prekročení po prerušení.
+  - id: AC-12
+    given: Dve zariadenia majú rozpracovanú sériu.
+    when: Požiadavky sa striedajú a medzi nimi prídu opakovanie, konflikt, neplatná požiadavka a neznáme zariadenie.
+    then: Každé zariadenie vytvorí upozornenie na svojom treťom platnom prekročení.
+  - id: AC-13
+    given: CNC-ISEL má dve prekročenia uložené v databáze.
+    when: Služba sa reštartuje a príde ďalšie prekročenie. Klient ho následne zopakuje.
+    then: Nové meranie vytvorí upozornenie a opakovanie vráti pôvodnú odpoveď bez ďalšieho zápisu.

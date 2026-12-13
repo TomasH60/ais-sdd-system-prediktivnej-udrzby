@@ -1,0 +1,52 @@
+version: "1.0"
+requirements:
+  - id: R-01
+    title: Príjem a vyhodnotenie vibrácií
+    statement: Systém prijme a vyhodnotí platné meranie podľa nakonfigurovaného limitu jeho zariadenia. Pri chybnom vstupe vráti pomenovanú chybu.
+    owner: Doménový analytik BS-01
+    source: G-01
+    reference: AIS.pdf § 5.2.5–5.2.6
+    priority: must
+    status: proposed
+    version: "1.0"
+    acceptance: [AC-01, AC-03, AC-04, AC-05, AC-08]
+  - id: R-02
+    title: Vytvorenie upozornenia
+    statement: Pri každom novom meraní nad limitom systém vytvorí upozornenie s identifikáciou zariadenia a merania, časom, nameranou hodnotou, limitom, popisom a odporúčaným postupom.
+    owner: Doménový analytik BS-01
+    source: G-01
+    reference: AIS.pdf § 5.2.6, krok 4
+    priority: must
+    status: proposed
+    version: "1.0"
+    acceptance: [AC-01, AC-02]
+  - id: R-03
+    title: Bezpečné zopakovanie požiadavky
+    statement: Klient môže znovu poslať prijaté meranie s rovnakým ID a obsahom. Systém vráti uložený výsledok. Pri rovnakom ID s odlišným obsahom vráti konflikt.
+    owner: Softvérový architekt
+    source: G-01
+    reference: Odvodené z opakovateľného prenosu brána–backend v AIS.pdf § 5.2.3
+    priority: must
+    status: proposed
+    version: "1.0"
+    acceptance: [AC-06, AC-07, AC-08]
+  - id: NFR-01
+    title: Integrita a dohľadateľnosť
+    statement: Meranie a jeho výsledok sa uložia atomicky a sú dostupné cez opakovanie požiadavky aj po reštarte. Dve súbežné identické požiadavky vytvoria jediný záznam.
+    owner: Softvérový architekt
+    source: G-01
+    reference: AIS.pdf § 5.2.4 a § 5.4.9
+    priority: must
+    status: proposed
+    version: "1.0"
+    acceptance: [AC-06, AC-07]
+  - id: NFR-02
+    title: Lokálna izolácia demonštrácie
+    statement: Demonštračné HTTP rozhranie je dostupné výhradne na IPv4 loopback 127.0.0.1.
+    owner: Softvérový architekt
+    source: G-01
+    reference: Ukážková hranica podľa ADR-02
+    priority: must
+    status: proposed
+    version: "1.0"
+    acceptance: [AC-09]
