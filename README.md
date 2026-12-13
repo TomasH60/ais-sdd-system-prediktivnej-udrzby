@@ -36,3 +36,4 @@ Všetky štyri odpovede pri prvom uložení majú HTTP 201 a `above_limit: true`
 
 Diagramy majú editovateľné zdroje PlantUML v [spec/architecture](spec/architecture/README.md).
 # ais-sdd-system-prediktivnej-udrzby
+# ais-sdd-system-prediktivnej-udrzby
