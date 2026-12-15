@@ -7,7 +7,7 @@ import unittest
 from src.bs01 import MonitoringService, RequestError
 
 
-LIMITS = {"CNC-ISEL": 4.5, "CNC-KONNECNY": 7.0}
+LIMITS = {"CNC-ISEL": 4.5, "CNC-KONECNY": 7.0}
 
 
 def reading(number, value=5.0, device="CNC-ISEL", timestamp=None):
@@ -49,8 +49,8 @@ class ChangeExperimentTests(unittest.TestCase):
 
     def test_series_isolated_and_ignores_rejected_or_replayed_requests(self):
         for number, value, device in (
-            (1, 5, "CNC-ISEL"), (2, 8, "CNC-KONNECNY"),
-            (3, 5, "CNC-ISEL"), (4, 8, "CNC-KONNECNY"),
+            (1, 5, "CNC-ISEL"), (2, 8, "CNC-KONECNY"),
+            (3, 5, "CNC-ISEL"), (4, 8, "CNC-KONECNY"),
         ):
             with self.subTest(measurement=number):
                 _, result = self.service.evaluate(reading(number, value, device))
@@ -66,7 +66,7 @@ class ChangeExperimentTests(unittest.TestCase):
                 self.service.evaluate(data)
             self.assertEqual(error.exception.status, expected)
         self.assertIsNone(replayed["alert"])
-        for number, value, device in ((5, 5, "CNC-ISEL"), (6, 8, "CNC-KONNECNY")):
+        for number, value, device in ((5, 5, "CNC-ISEL"), (6, 8, "CNC-KONECNY")):
             _, result = self.service.evaluate(reading(number, value, device))
             self.assertEqual(result["alert"]["device_id"], device)
             self.assertEqual(result["alert"]["measurement_id"], f"M-{number}")

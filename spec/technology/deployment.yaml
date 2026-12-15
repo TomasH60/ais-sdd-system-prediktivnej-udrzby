@@ -1,0 +1,28 @@
+# Deployment lokálneho pilotu v2.0.
+# Stav: draft. Pilot nemá kontajner ani inštalačný balík; nasaditeľným výsledkom je zdrojový
+# priečinok spúšťaný interpreterom (README, ADR-04).
+version: "2.0"
+status: "draft"
+reviewed_by: null
+
+artifacts:
+  - id: "ART-PilotSource"
+    name: "Zdrojový balík pilotu (src/) spúšťaný príkazom python -m src.app"
+    realizes: ["CMP-Api", "CMP-Monitoring", "CMP-Workflow", "CMP-Poller"]
+    deployed_on: "NODE-LocalPilot"
+    uses_technology_services: ["TS-AppExecution", "TS-HttpServing", "TS-TransactionalStorage"]
+  - id: "ART-WebAssets"
+    name: "Webové zdroje (src/web/) podávané serverom pilotu"
+    realizes: ["CMP-Web"]
+    deployed_on: "NODE-LocalPilot"
+    uses_technology_services: ["TS-HttpServing", "TS-WebAccess"]
+  - id: "ART-DemoConfiguration"
+    name: "Ukážková konfigurácia limitov (config/demo-devices.json)"
+    used_by: ["ART-PilotSource"]
+    deployed_on: "NODE-LocalPilot"
+    note: "Východiskové limity pre novú databázu (BR-15). Kópia generated/demo-devices.json zostáva ako vstup zachovaného kandidáta v1.0."
+  - id: "ART-PilotDatabase"
+    name: "Súbor SQLite databázy (predvolene pilot-v2.sqlite3)"
+    deployed_on: "NODE-LocalPilot"
+    uses_technology_services: ["TS-TransactionalStorage"]
+    note: "Vzniká pri spustení; nie je súčasťou repozitára (.gitignore)."

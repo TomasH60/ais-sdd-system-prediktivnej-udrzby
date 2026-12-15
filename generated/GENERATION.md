@@ -3,12 +3,12 @@
 | Kandidát | Vstupy | Výstup generovania | Skutočný výsledok |
 | --- | --- | --- | --- |
 | v1.0 | [Snímka špecifikácie](baseline-v1.0/spec/FRAMEWORK.md), [P-01 v1.0](baseline-v1.0/spec/prompts/P-01-baseline.md) | [Zdrojový kód](baseline-v1.0/src/bs01.py), [testy](baseline-v1.0/tests/test_bs01.py) | 11 úspešných testov · [log](test-v1.0.log) |
-| v1.1 | [Špecifikácia v1.1](../spec/requirements/bs-01.yaml), [P-02 v1.0](../spec/prompts/P-02-change.md) | [Zdrojový kód](../src/bs01.py), [akceptačné testy](../tests/test_bs01.py), [testy experimentu](../tests/test_change_experiment.py) | 14 úspešných testov · [log](test-v1.1.log) |
-| v2.0 | [Špecifikácia pilotu](../spec/requirements/pilot.yaml), [kontrakt](../spec/contracts/pilot-api.yaml), [P-03 v1.0](../spec/prompts/P-03-pilot.md) | [Lokálny server](../src/app.py), [webové rozhranie](../src/web/index.html), [akceptačné testy](../tests/test_pilot.py) | 23 úspešných testov · [log](test-v2.0.log) · [skúška v prehliadači](browser-v2.0.log) |
+| v1.1 | [Špecifikácia v1.1](../spec/requirements/requirements.yaml), [P-02 v1.0](../spec/prompts/P-02-change.md) | [Zdrojový kód](../src/bs01.py), [akceptačné testy](../tests/test_bs01.py), [testy experimentu](../tests/test_change_experiment.py) | 14 úspešných testov · [log](test-v1.1.log) |
+| v2.0 | [Špecifikácia pilotu](../spec/requirements/requirements.yaml), [kontrakt](../spec/contracts/proposed/pilot-api.yaml), [P-03 v1.0](../spec/prompts/P-03-pilot.md) | [Lokálny server](../src/app.py), [webové rozhranie](../src/web/index.html), [akceptačné testy](../tests/test_pilot.py) | 23 úspešných testov · [log](test-v2.0.log) · [skúška v prehliadači](browser-v2.0.log) |
 
 Codex vytvoril kandidátsku špecifikáciu, implementáciu a testy v jednej relácii na základe AIS.pdf, prezentácie FIIT STU a výberu výseku a zmeny v zadaní. P-01 a P-02 zapisujú reprodukovateľné zadania pre ďalšie generovanie. Každý beh použil Python 3.12.3, dočasnú SQLite databázu a pri HTTP testoch lokálne pripojenie na 127.0.0.1. Testy boli vykonané 13. decembra 2026.
 
-Príkaz `python3 -m unittest discover -s tests -v` sa spúšťa v koreňovom priečinku danej verzie. [Trasovacia matica](../spec/traceability.yaml) odkazuje na konkrétne akceptačné testy.
+Príkaz `python3 -m unittest discover -s tests -v` sa spúšťa v koreňovom priečinku danej verzie. [Trasovacia matica](../spec/traceability/traceability.yaml) odkazuje na konkrétne akceptačné testy.
 
 Stav vydania · kandidát na ľudské review. Automatické testy overujú popísaný výsek. O výbere limitov pre pilot a schválení ADR rozhodujú vlastníci uvedení v [rámci](../spec/FRAMEWORK.md).
 

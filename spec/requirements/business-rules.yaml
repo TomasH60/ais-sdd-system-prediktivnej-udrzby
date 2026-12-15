@@ -1,0 +1,41 @@
+# Business rules a invarianty špecifikácie v2.0.
+# Zlúčené z domain/rules.yaml (v1.1, BR-01 až BR-05) a domain/pilot-rules.yaml (v2.0, BR-06 až BR-16) bez zmeny znenia.
+version: "2.0"
+business_rules:
+  - id: BR-01
+    statement: Meranie musí obsahovať platné ID, zariadenie, reálny dátum a čas v UTC a konečnú nezápornú hodnotu vibrácií v mm/s. Pri neplatnom meraní alebo neznámom zariadení nevznikne záznam.
+    requirements: [R-01]
+  - id: BR-02
+    statement: Vyhodnoť prekročenie ako vibration_mm_s > limit_mm_s, pričom limit je kladný a konfiguruje sa pre jednotlivé zariadenia. Rovnosť je v limite.
+    requirements: [R-01]
+  - id: BR-03
+    statement: V sérii rovnakého zariadenia vznikne upozornenie pri treťom prekročení. V ostatných prípadoch je alert null. Identifikátor upozornenia je alert- a ID spúšťacieho merania.
+    requirements: [R-02]
+  - id: BR-04
+    statement: Identické opakovanie vráti pôvodný výsledok aj po reštarte. Rovnaké ID s odlišným obsahom je konflikt. Meranie a výsledok sa uložia spolu v jednej transakcii.
+    requirements: [R-03, NFR-01]
+  - id: BR-05
+    statement: Séria používa klasifikáciu pri prvom úspešnom uložení. Meranie na limite alebo pod limitom ukončí sériu. Opakovanie, konflikt, neplatné merania a merania iného zariadenia ju nemenia. Čas merania je údaj upozornenia a poradie sa riadi uložením.
+    requirements: [R-02, NFR-01]
+  - id: BR-06
+    statement: Posúdenie upozornenia uloží rozhodnutie obsluhy, zistenia a čas. Pôvodný výsledok merania ostáva dohľadateľný.
+  - id: BR-07
+    statement: K návrhu zásahu možno pripojiť potvrdené upozornenie rovnakého zariadenia. Zásah možno založiť aj po inak zistenej potrebe.
+  - id: BR-08
+    statement: Obsluha môže začať iba schválený zásah. Vedúci môže odložiť alebo zamietnuť návrh s dôvodom, vrátiť vykonaný zásah do realizácie alebo ho uzavrieť s rozhodnutím o návrate do výroby.
+  - id: BR-09
+    statement: Report filtruje merania a upozornenia podľa dňa merania a uzavreté zásahy podľa dňa vykonania v UTC. Upozornenie spája s meraním a zásahom cez stabilné ID. Interval je vrátane oboch dátumov.
+  - id: BR-10
+    statement: Podiel potvrdených upozornení je zo skupiny posúdených upozornení. Porucha bez upozornenia je uzavretý zásah s potvrdenou poruchou a bez prepojeného upozornenia. Neplánovanú odstávku v pilote tvorí evidovaná odstávka uzavretých urgentných zásahov. Normalizovaná odstávka je počet minút krát 100 delený hodinami prevádzky. Pri chýbajúcom menovateli ostáva údaj prázdny.
+  - id: BR-11
+    statement: Vedúci uloží hodnotenie s nemenným snímkom ukazovateľov. Až schválené hodnotenie môže byť podkladom návrhu konfigurácie a pri použití filtra na zariadenie sa musí zhodovať jeho ID.
+  - id: BR-12
+    statement: Výpadok sa zistí pri prekročení intervalu od posledného úspešného prijatia alebo od prvého zaradenia. Periodická kontrola beží každých 15 sekúnd, interval je najviac osem hodín. Hodnota nad fyzikálnym maximom otvorí incident a nevstúpi do vyhodnocovania BS-01. Zariadenie má najviac jeden otvorený incident.
+  - id: BR-13
+    statement: Obsluha kontroluje a hlási incident, externý servis zaznamená diagnózu a plán a vedúci schváli odstavenie, ak je potrebné. Až prvé platné prijaté meranie po kroku overenia ukončí incident.
+  - id: BR-14
+    statement: Zmena konfigurácie prechádza návrhom, technickým rozpracovaním, schválením, skúškou, overením, zaškolením a aktiváciou. Nevierohodná skúšobná hodnota aktiváciu neposunie a skúšobné meranie nevstupuje do prevádzkovej histórie.
+  - id: BR-15
+    statement: Aktivácia atomicky uloží účinnú konfiguráciu a audit s dôvodom, časom, rolou a starými aj novými hodnotami. Ukážkové limity sú východiskové hodnoty pre nové databázy.
+  - id: BR-16
+    statement: Server overuje povolenú rolu a aktuálny stav pred každým zápisom pracovného postupu. Identita je simulovaná v lokálnom pilote.

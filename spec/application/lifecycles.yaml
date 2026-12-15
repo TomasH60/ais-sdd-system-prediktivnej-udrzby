@@ -1,0 +1,61 @@
+# Životné cykly dátových objektov pilotu v2.0.
+# Stav: draft. Prechody vychádzajú z pravidiel BR-06, BR-08, BR-11, BR-13 a BR-14,
+# z diagramu architecture/views/pilot-workflows.puml (incident) a z kontraktu C-03.
+# Názvy stavov sú prevzaté z kontraktu C-03 a realizácie, ktorá je podľa poradia autority
+# najnižším zdrojom; význam stavov potvrdí vlastník požiadavky (OQ-04).
+version: "2.0"
+status: "draft"
+reviewed_by: null
+
+lifecycles:
+  - data_object: "DO-Assessment"
+    initial_state: null
+    transitions:
+      - {from: null, to: "confirmed", trigger: "obsluha potvrdí odchýlku", role: "ROLE-Operator", requirements: ["R-04"], guard_rules: ["BR-06"]}
+      - {from: null, to: "dismissed", trigger: "obsluha odchýlku vyvráti", role: "ROLE-Operator", requirements: ["R-04"], guard_rules: ["BR-06"]}
+    invariant: "Upozornenie má najviac jedno posúdenie; druhé posúdenie je konflikt (AC-14)."
+
+  - data_object: "DO-WorkOrder"
+    initial_state: "submitted"
+    transitions:
+      - {from: "submitted", to: "approved", trigger: "vedúci nastaví termín a zodpovednosť", role: "ROLE-Manager", requirements: ["R-05"]}
+      - {from: "submitted", to: "declined", trigger: "vedúci návrh zamietne s dôvodom", role: "ROLE-Manager", requirements: ["R-05"], guard_rules: ["BR-08"]}
+      - {from: "submitted", to: "deferred", trigger: "vedúci návrh odloží s dôvodom", role: "ROLE-Manager", requirements: ["R-05"], guard_rules: ["BR-08"]}
+      - {from: "deferred", to: "submitted", trigger: "obsluha predloží upravený návrh", role: "ROLE-Operator", requirements: ["R-05"]}
+      - {from: "approved", to: "submitted", trigger: "obsluha predloží upravený návrh", role: "ROLE-Operator", requirements: ["R-05"]}
+      - {from: "approved", to: "in_progress", trigger: "obsluha začne schválený zásah", role: "ROLE-Operator", requirements: ["R-06"], guard_rules: ["BR-08"]}
+      - {from: "in_progress", to: "performed", trigger: "obsluha zapíše výsledok, príčinu, diely a odstávku", role: "ROLE-Operator", requirements: ["R-06"]}
+      - {from: "performed", to: "in_progress", trigger: "vedúci vráti zásah na ďalšiu opravu", role: "ROLE-Manager", requirements: ["R-06"], guard_rules: ["BR-08"]}
+      - {from: "performed", to: "closed", trigger: "vedúci rozhodne o návrate do výroby", role: "ROLE-Manager", requirements: ["R-06"], guard_rules: ["BR-08"]}
+
+  - data_object: "DO-Review"
+    initial_state: "proposed"
+    transitions:
+      - {from: "proposed", to: "approved", trigger: "vedúci hodnotenie schváli", role: "ROLE-Manager", requirements: ["R-07"], guard_rules: ["BR-11"]}
+
+  - data_object: "DO-Incident"
+    initial_state: "open"
+    source_view: "spec/architecture/views/pilot-workflows.puml"
+    transitions:
+      - {from: "open", to: "inspected", trigger: "obsluha zapíše kontrolu", role: "ROLE-Operator", requirements: ["R-08"], guard_rules: ["BR-13"]}
+      - {from: "inspected", to: "reported", trigger: "obsluha incident nahlási", role: "ROLE-Operator", requirements: ["R-08"], guard_rules: ["BR-13"]}
+      - {from: "reported", to: "diagnosed", trigger: "externý servis zapíše diagnózu", role: "ROLE-Technician", requirements: ["R-08"], guard_rules: ["BR-13"]}
+      - {from: "diagnosed", to: "planned", trigger: "externý servis zapíše plán opravy a potrebu odstavenia", role: "ROLE-Technician", requirements: ["R-08"], guard_rules: ["BR-13"]}
+      - {from: "planned", to: "approved", trigger: "vedúci schváli odstavenie", role: "ROLE-Manager", requirements: ["R-08"], guard_rules: ["BR-13"]}
+      - {from: "planned", to: "verifying", trigger: "externý servis zapíše overenie, ak plán nevyžaduje odstavenie", role: "ROLE-Technician", requirements: ["R-08"], guard_rules: ["BR-13"]}
+      - {from: "approved", to: "verifying", trigger: "externý servis zapíše overenie", role: "ROLE-Technician", requirements: ["R-08"], guard_rules: ["BR-13"]}
+      - {from: "verifying", to: "restored", trigger: "prvé platné prijaté meranie", role: null, requirements: ["R-08"], guard_rules: ["BR-13"]}
+    invariant: "Zariadenie má najviac jeden otvorený incident (BR-12)."
+
+  - data_object: "DO-ConfigurationProposal"
+    initial_state: "requested"
+    transitions:
+      - {from: "requested", to: "designed", trigger: "externý servis navrhne parametre", role: "ROLE-Technician", requirements: ["R-09"], guard_rules: ["BR-14"]}
+      - {from: "designed", to: "approved", trigger: "vedúci návrh schváli a určí termín", role: "ROLE-Manager", requirements: ["R-09"], guard_rules: ["BR-14"]}
+      - {from: "requested", to: "declined", trigger: "vedúci návrh zamietne s dôvodom", role: "ROLE-Manager", requirements: ["R-09"]}
+      - {from: "designed", to: "declined", trigger: "vedúci návrh zamietne s dôvodom", role: "ROLE-Manager", requirements: ["R-09"]}
+      - {from: "approved", to: "trial", trigger: "externý servis spustí skúšku", role: "ROLE-Technician", requirements: ["R-09"], guard_rules: ["BR-14"]}
+      - {from: "trial", to: "verified", trigger: "obsluha overí vierohodnú skúšobnú hodnotu", role: "ROLE-Operator", requirements: ["R-09"], guard_rules: ["BR-14"]}
+      - {from: "verified", to: "trained", trigger: "externý servis zapíše zaškolenie", role: "ROLE-Technician", requirements: ["R-09"], guard_rules: ["BR-14"]}
+      - {from: "trained", to: "active", trigger: "vedúci aktivuje konfiguráciu", role: "ROLE-Manager", requirements: ["R-09"], guard_rules: ["BR-15"]}
+    invariant: "Pre zariadenie existuje najviac jeden rozpracovaný návrh (realizácia; potvrdiť ako pravidlo, OQ-04)."

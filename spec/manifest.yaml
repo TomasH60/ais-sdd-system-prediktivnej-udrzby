@@ -1,0 +1,114 @@
+# Manifest specification package podľa SDD_PROJECT_TEMPLATE_v4, kap. 4.
+# Manifest je zoznam podkladov a ich úloh. Neschvaľuje obsah: stav každého podkladu
+# je uvedený v samotnom súbore. Cesty sa počítajú od koreňa repozitára.
+specification:
+  version: "2.0.0"
+  status: "draft"
+  architecture_baseline: null   # označenie baseline modelu v Sparx EA doplní tím, OQ-01
+  ai_rules_version: "4.0"
+
+governance:
+  ai_rules: "AGENTS.md"
+  framework: "spec/FRAMEWORK.md"
+
+authoritative:
+  architecture_model: null   # model zostáva v Sparx EA u tímu
+  glossary: "spec/glossary.md"
+  requirements: "spec/requirements/requirements.yaml"
+  business_rules: "spec/requirements/business-rules.yaml"
+  quality_requirements: "spec/requirements/quality-requirements.yaml"
+  actors_processes: "spec/business/actors-processes.yaml"
+  business_scenarios: "spec/business/scenarios/"
+  components: "spec/application/components.yaml"
+  service_realization: "spec/application/service-realization.yaml"
+  interactions: "spec/application/interactions.yaml"
+  data_objects: "spec/application/data-objects.yaml"
+  lifecycles: "spec/application/lifecycles.yaml"
+  technology_context: "spec/technology/technology-context.yaml"
+  deployment: "spec/technology/deployment.yaml"
+  contract_design_profile: "spec/policies/contract-design-profile.yaml"
+  stories: "spec/stories/"
+  scenarios: "spec/stories/features/"
+  decisions: "spec/architecture/decisions/"
+  approved_contracts: "spec/contracts/approved/"   # zatiaľ prázdne, žiadny kontrakt nie je schválený
+  traceability: "spec/traceability/traceability.yaml"
+  reuse_catalog: "spec/architecture/continuum/reuse-catalog.yaml"
+  implementation_context: "spec/architecture/migration/implementation-context.yaml"
+  gap_analysis: "spec/architecture/migration/gap-analysis.md"
+
+supporting:
+  # Pohľady sú textové PlantUML modely. Obrázky exportované zo Sparx EA zatiaľ nie sú priložené (OQ-01).
+  architecture_views:
+    - path: "spec/architecture/views/motivation.puml"
+      viewpoint: "Motivation (ArchiMate) – BS-01"
+      model_baseline: null
+      status: "draft"
+      reviewed_by: null
+    - path: "spec/architecture/views/pilot-motivation.puml"
+      viewpoint: "Motivation (ArchiMate) – pilot v2.0"
+      model_baseline: null
+      status: "draft"
+      reviewed_by: null
+    - path: "spec/architecture/views/pilot-components.puml"
+      viewpoint: "Application Structure a Cooperation (UML komponenty) – pilot v2.0"
+      model_baseline: null
+      status: "draft"
+      reviewed_by: null
+    - path: "spec/architecture/views/pilot-workflows.puml"
+      viewpoint: "Business Process Cooperation a životný cyklus incidentu (UML aktivita a stavy)"
+      model_baseline: null
+      status: "draft"
+      reviewed_by: null
+    - path: "spec/architecture/views/components.puml"
+      viewpoint: "UML komponenty – výsek BS-01"
+      model_baseline: null
+      status: "draft"
+      reviewed_by: null
+    - path: "spec/architecture/views/sequence.puml"
+      viewpoint: "UML sekvencia – spracovanie merania v1.1"
+      model_baseline: null
+      status: "draft"
+      reviewed_by: null
+  architecture_context: null   # voliteľný ručný súhrn, nie export
+  architecture_overview: "spec/architecture/views/README.md"
+
+working:
+  proposed_contracts: "spec/contracts/proposed/"
+  specification_drafts: "spec/drafts/"
+  prompts: "spec/prompts/"
+  reports: "reports/"
+  generation_evidence: "generated/"   # dôkazy generovaní v1.0, v1.1 a v2.0 vrátane zachovaného kandidáta v1.0
+
+realization:
+  code: "src/"
+  configuration: "config/"
+  tests: "tests/"
+
+open_questions:
+  - id: "OQ-01"
+    owner: "Enterprise architect"
+    question: "Ktorý baseline modelu v Sparx EA zodpovedá tomuto balíku a ktoré exportované pohľady (PNG) sa priložia do spec/architecture/views/? Treba potvrdiť aj priradenie ID ROLE-*, BP-*, BSV-*, AS-* a CMP-* k prvkom modelu."
+  - id: "OQ-02"
+    owner: "Softvérový architekt"
+    question: "Ktorý komponent vlastní dátové objekty (spec/application/data-objects.yaml)?"
+  - id: "OQ-03"
+    owner: "Softvérový architekt"
+    question: "Ktorý komponent poskytuje posúdenie upozornenia AS-02 (R-04)?"
+  - id: "OQ-04"
+    owner: "Doménový analytik"
+    question: "Potvrdiť názvy stavov v spec/application/lifecycles.yaml a pravidlo najviac jedného rozpracovaného návrhu konfigurácie na zariadenie, ktoré zatiaľ existuje iba v realizácii."
+  - id: "OQ-05"
+    owner: "Softvérový architekt"
+    question: "Obsahujú niektoré dátové objekty citlivé alebo osobné údaje (napríklad zodpovedná osoba pri zásahu)?"
+  - id: "OQ-06"
+    owner: "Enterprise architect"
+    question: "Preniesť aktuálny katalóg Enterprise Continuum z modelu do spec/architecture/continuum/reuse-catalog.yaml."
+  - id: "OQ-07"
+    owner: "Enterprise architect"
+    question: "Preniesť Plateaus, deliverables a GAP analýzu z modelu do spec/architecture/migration/."
+  - id: "OQ-08"
+    owner: "Reviewer"
+    question: "Kontrakty C-01 až C-03 sú v stave proposed, hoci realizácia v src/ už existuje. Schváliť konkrétnu verziu a zapísať approval.yaml do spec/contracts/approved/, alebo ponechať realizáciu ako kandidáta na review."
+  - id: "OQ-09"
+    owner: "Reviewer"
+    question: "SDD_framework_pre_studentov a SDD_PROJECT_TEMPLATE_v4 vylučujú UML diagramy, prezentácia SDD_FIIT_STU_architect_v4 ich odporúča. Ponechať pohľady components.puml, sequence.puml a pilot-workflows.puml, alebo ich nahradiť pohľadmi ArchiMate zo Sparx EA?"

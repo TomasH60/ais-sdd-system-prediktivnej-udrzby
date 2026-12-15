@@ -1,0 +1,13 @@
+# Enterprise Continuum – katalóg reuse pre SDD výsek.
+# Stav: neprenesené. Enterprise Continuum je spracované v modeli projektu v Sparx EA.
+# AIS.pdf, ktorý ho obsahuje, je podľa tímu zastaraný, preto sa z neho údaje nepreberajú.
+# Do balíka sa nevkladá zdroj, owner, verzia ani maturity bez potvrdenia človekom.
+status: "not transferred"
+reviewed_by: null
+
+referenced_building_blocks:
+  - id: "ABB-06"
+    referenced_in: ["spec/business/scenarios/bs-01.md", "spec/architecture/views/motivation.puml"]
+    question: "Potvrdiť názov, úroveň kontinua a realizujúci SBB podľa aktuálneho modelu v Sparx EA."
+
+reuse_candidates: []   # doplní tím po prenesení aktuálneho katalógu z modelu (OQ-06)

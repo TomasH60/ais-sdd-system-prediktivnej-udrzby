@@ -11,7 +11,7 @@ const labels = {
   bs04: ["Výpadky merania", "Výpadky merania", "Diagnostika snímačov a evidencia období bez spoľahlivého monitorovania."],
   bs05: ["Konfigurácia monitorovania", "Konfigurácia", "Zaraďte zariadenie alebo upravte jeho nastavenie schvaľovaným postupom."],
 };
-const roleNames = {operator: "Výrobný pracovník", manager: "Vedúci spoločnosti", technician: "Technik dodávateľa"};
+const roleNames = {operator: "Výrobný pracovník", manager: "Vedúci spoločnosti", technician: "Externý servis"};
 const states = {
   confirmed: "Potvrdené", dismissed: "Nepotvrdené", submitted: "Čaká na schválenie", approved: "Schválené",
   deferred: "Odložené", declined: "Zamietnuté", in_progress: "V realizácii", performed: "Čaká na uzavretie",
@@ -365,7 +365,7 @@ function renderOrders() {
 }
 
 function reviewForm() {
-  actionForm("review_create", "Vytvoriť hodnotenie", "technician", [
+  actionForm("review_create", "Vytvoriť hodnotenie", "manager", [
     machineField(filters.device_id || "", true), num("operating_hours", "Prevádzkové hodiny", 0, 0, .1),
     selectDate("date_from", "Od", data.period.from), selectDate("date_to", "Do", data.period.to),
     area("notes", "Zistenia a výrobné podmienky"), area("recommendation", "Odporúčaná zmena monitorovania"),
@@ -418,7 +418,7 @@ function renderReviews() {
 function incidentActions(incident) {
   const action = {
     open: ["Zapísať kontrolu", "incident_inspect", "operator", [area("inspection", "Kontrola snímača, konektora a kábla")]],
-    inspected: ["Nahlásiť technikovi", "incident_report", "operator", [area("report", "Nahlásená závada")]],
+    inspected: ["Nahlásiť externému servisu", "incident_report", "operator", [area("report", "Nahlásená závada")]],
     reported: ["Zapísať diagnózu", "incident_diagnose", "technician", [area("diagnosis", "Príčina v snímači, bráne alebo softvéri")]],
     diagnosed: ["Naplánovať opravu", "incident_plan", "technician", [area("repair_plan", "Termín a plán opravy"), check("shutdown", "Oprava vyžaduje odstavenie")]],
     approved: ["Overiť obnovenie", "incident_verify", "technician", [area("verification", "Vykonaná oprava a kontrola prenosu")]],

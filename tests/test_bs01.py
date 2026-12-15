@@ -14,7 +14,7 @@ import unittest
 from src.bs01 import MeasurementServer, MonitoringService, RequestError
 
 
-LIMITS = {"CNC-ISEL": 4.5, "CNC-KONNECNY": 7.0}
+LIMITS = {"CNC-ISEL": 4.5, "CNC-KONECNY": 7.0}
 
 
 def measurement(number=1, value=5.0, device="CNC-ISEL", **overrides):
@@ -79,7 +79,7 @@ class MeasurementTests(unittest.TestCase):
 
     def test_device_specific_limits(self):
         _, first = self.service.evaluate(measurement())
-        _, second = self.service.evaluate(measurement(2, device="CNC-KONNECNY"))
+        _, second = self.service.evaluate(measurement(2, device="CNC-KONECNY"))
         self.assertTrue(first["above_limit"])
         self.assertFalse(second["above_limit"])
 

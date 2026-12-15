@@ -1,0 +1,149 @@
+# Aktéri, roly a business procesy pilotu v2.0.
+# Stav: draft. Odvodené výhradne z podkladov v repozitári:
+#   business/scenarios/pilot.md (ciele, zainteresované strany, user stories),
+#   architecture/views/pilot-workflows.puml (nadväznosť a životný cyklus incidentu),
+#   requirements/business-rules.yaml (BR-06 až BR-16) a requirements/requirements.yaml (R-01 až R-09).
+# ID ROLE-*, BP-* a BSV-* sú nové návrhy pre tento draft. Nie sú to ID prvkov modelu v Sparx EA;
+# priradenie k prvkom modelu potvrdí človek (manifest: open_questions OQ-01).
+# Prefix BSV označuje Business Service, pretože BS-01 až BS-05 sú v projekte business scenáre.
+version: "2.0"
+status: "draft"
+reviewed_by: null
+
+actors_roles:
+  - id: "ROLE-Operator"
+    name: "Výrobný pracovník (obsluha)"
+    stakeholders: ["SH-02", "SH-03", "SH-04"]
+    responsibility: "Posudzuje upozornenia, navrhuje a vykonáva zásahy, kontroluje a hlási výpadky merania a overuje skúšobnú hodnotu."
+    demo_role: "operator"
+  - id: "ROLE-Manager"
+    name: "Vedúci spoločnosti"
+    stakeholders: ["SH-01"]
+    responsibility: "Schvaľuje zásahy, odstavenie a konfiguráciu, ukladá a schvaľuje hodnotenia účinnosti a rozhoduje o návrate zariadenia do výroby."
+    demo_role: "manager"
+  - id: "ROLE-Technician"
+    name: "Externý servis"
+    stakeholders: ["SH-07"]
+    note: "Názov zjednotený s diagramami ArchiMate (rozhodnutie tímu 15. 12. 2026). ID ROLE-Technician a hodnota technician v API ostávajú."
+    responsibility: "Diagnostikuje výpadky, navrhuje parametre konfigurácie, spúšťa skúšku a zapisuje zaškolenie."
+    demo_role: "technician"
+
+external_actors:
+  - id: "EXT-Gateway"
+    name: "Snímač a zberná brána"
+    note: "V pilote ju zastupuje HTTP klient alebo simulátor meraní (architecture/views/pilot-components.puml)."
+
+processes:
+  - id: "BP-01"
+    name: "Zistenie a posúdenie odchýlky"
+    business_scenario: "BS-01"
+    goal: "G-01"
+    owner: "ROLE-Operator"
+    trigger: "Tretie po sebe nasledujúce prekročenie limitu zariadenia vytvorí upozornenie (BR-03)."
+    preconditions:
+      - "Zariadenie je evidované a má kladný limit vibrácií (BR-01, BR-02)."
+    main_flow:
+      - "Systém prijme meranie a vyhodnotí ho podľa limitu zariadenia (R-01)."
+      - "Pri treťom prekročení v sérii systém vytvorí upozornenie (R-02)."
+      - "Obsluha posúdi upozornenie, zapíše zistenia a odchýlku potvrdí alebo vyvráti (R-04, BR-06)."
+      - "Ak je potrebná údržba, pokračuje sa procesom BP-02."
+    exceptions:
+      - "Neplatné meranie alebo neznáme zariadenie sa odmietne bez zápisu (BR-01)."
+      - "Opakovaná požiadavka vráti pôvodný výsledok, rovnaké ID s iným obsahom je konflikt (BR-04)."
+      - "Hodnota nad fyzikálnym maximom pokračuje procesom BP-04 (BR-12)."
+    outcome: "Posúdené upozornenie s dohľadateľným spúšťacím meraním."
+    provides_business_services: ["BSV-01"]
+
+  - id: "BP-02"
+    name: "Naplánovanie, schválenie a vykonanie servisného zásahu"
+    business_scenario: "BS-02"
+    goal: "G-02"
+    owner: "ROLE-Manager"
+    trigger: "Obsluha predloží návrh zásahu s potvrdeným upozornením alebo po inak zistenej potrebe (BR-07)."
+    preconditions:
+      - "Pripojené upozornenie patrí rovnakému zariadeniu a je potvrdené (BR-07)."
+    main_flow:
+      - "Obsluha predloží návrh zásahu (R-05)."
+      - "Vedúci nastaví termín a zodpovednosť a návrh schváli (R-05)."
+      - "Obsluha začne schválený zásah a zapíše výsledok, príčinu, diely a odstávku (R-06, BR-08)."
+      - "Vedúci rozhodne o návrate do výroby a zásah uzavrie (R-06)."
+    exceptions:
+      - "Vedúci návrh zamietne alebo odloží s dôvodom; obsluha môže upravený návrh predložiť znova (BR-08)."
+      - "Vedúci vráti vykonaný zásah na ďalšiu opravu (BR-08)."
+      - "Krok pod nesprávnou rolou alebo v nesprávnom stave sa odmietne (BR-16)."
+    outcome: "Uzavretý zásah s výsledkom a rozhodnutím o ďalšom používaní zariadenia."
+    provides_business_services: ["BSV-02"]
+
+  - id: "BP-03"
+    name: "Vyhodnotenie účinnosti údržby"
+    business_scenario: "BS-03"
+    goal: "G-03"
+    owner: "ROLE-Manager"
+    trigger: "Vedúci vyberie zariadenie a obdobie na vyhodnotenie (R-07)."
+    preconditions:
+      - "Za obdobie sú evidované merania, upozornenia a zásahy (BR-09)."
+    main_flow:
+      - "Vedúci filtruje údaje podľa zariadenia a obdobia (R-07, BR-09)."
+      - "Vedúci uloží hodnotenie so zisteniami, odporúčaním a snímkou ukazovateľov (BR-10, BR-11)."
+      - "Vedúci hodnotenie schváli (R-07)."
+      - "Schválené hodnotenie môže byť podkladom procesu BP-05 (BR-11)."
+    exceptions:
+      - "Pri chýbajúcich prevádzkových hodinách ostane normalizovaný údaj prázdny (BR-10)."
+    outcome: "Schválené hodnotenie s nemennou snímkou ukazovateľov."
+    provides_business_services: ["BSV-03"]
+
+  - id: "BP-04"
+    name: "Riešenie výpadku alebo nevierohodných údajov"
+    business_scenario: "BS-04"
+    goal: "G-04"
+    owner: "ROLE-Technician"
+    trigger: "Prekročený interval príjmu meraní alebo hodnota nad fyzikálnym maximom (BR-12)."
+    preconditions:
+      - "Zariadenie má nastavený interval a fyzikálne maximum (BR-12)."
+    main_flow:
+      - "Systém otvorí incident; zariadenie má najviac jeden otvorený incident (R-08, BR-12)."
+      - "Obsluha incident skontroluje a nahlási (BR-13)."
+      - "Externý servis zapíše diagnózu a plán opravy (BR-13)."
+      - "Ak plán vyžaduje odstavenie, vedúci ho schváli (BR-13)."
+      - "Externý servis zapíše krok overenia; prvé platné meranie potom incident ukončí (BR-13)."
+    exceptions:
+      - "Overenie pred schválením potrebného odstavenia sa odmietne (BR-13)."
+    outcome: "Ukončený incident so zaznamenaným obdobím bez monitorovania."
+    provides_business_services: ["BSV-04"]
+
+  - id: "BP-05"
+    name: "Zaradenie zariadenia a zmena konfigurácie monitorovania"
+    business_scenario: "BS-05"
+    goal: "G-05"
+    owner: "ROLE-Manager"
+    trigger: "Vedúci zadá požiadavku na nové zariadenie alebo zmenu pravidiel, prípadne na základe schváleného hodnotenia (R-09, BR-11)."
+    preconditions:
+      - "Pre zariadenie neexistuje iný rozpracovaný návrh konfigurácie (realizácia: proposal_in_progress; potvrdiť ako pravidlo, OQ-04)."
+    main_flow:
+      - "Externý servis navrhne parametre konfigurácie (R-09, BR-14)."
+      - "Vedúci návrh schváli (BR-14)."
+      - "Externý servis spustí skúšku, obsluha overí skúšobnú hodnotu (BR-14)."
+      - "Externý servis zapíše zaškolenie (BR-14)."
+      - "Vedúci aktivuje konfiguráciu; aktivácia sa zapíše do auditu (BR-15)."
+    exceptions:
+      - "Vedúci návrh zamietne s dôvodom (BR-14)."
+      - "Nevierohodná skúšobná hodnota aktiváciu neposunie (BR-14)."
+    outcome: "Aktívna konfigurácia s auditom pôvodných a nových hodnôt."
+    provides_business_services: ["BSV-05"]
+
+business_services:
+  - id: "BSV-01"
+    name: "Upozornenie na zhoršený technický stav"
+    used_by_roles: ["ROLE-Operator"]
+  - id: "BSV-02"
+    name: "Riadený servisný zásah"
+    used_by_roles: ["ROLE-Operator", "ROLE-Manager"]
+  - id: "BSV-03"
+    name: "Vyhodnotenie účinnosti údržby"
+    used_by_roles: ["ROLE-Manager"]
+  - id: "BSV-04"
+    name: "Obnova monitorovania"
+    used_by_roles: ["ROLE-Operator", "ROLE-Technician", "ROLE-Manager"]
+  - id: "BSV-05"
+    name: "Riadená konfigurácia monitorovania"
+    used_by_roles: ["ROLE-Manager", "ROLE-Technician", "ROLE-Operator"]

@@ -1,0 +1,61 @@
+# Mapping kontraktov na špecifikáciu.
+# Kontrakty openapi.yaml (v1.1) a pilot-api.yaml (v2.0) sú v stave proposed. Schválenú verziu
+# a approval.yaml do contracts/approved/ zapíše iba človek (AGENTS.md, kap. 9).
+# Realizácia v src/ vznikla pred schválením kontraktu; tento stav je zaznamenaný v manifeste (OQ-08).
+contracts:
+  - id: "API-Measurements"
+    file: "spec/contracts/proposed/openapi.yaml"
+    version: "1.1"
+    status: "proposed"
+    specification_version: "1.1"
+  - id: "API-Pilot"
+    file: "spec/contracts/proposed/pilot-api.yaml"
+    version: "2.0"
+    status: "proposed"
+    specification_version: "2.0"
+
+operations:
+  - operation_id: "submitMeasurement"
+    contract: "API-Measurements"
+    contract_element: "C-01"
+    application_service: "AS-01"
+    provided_by_component: "CMP-Monitoring"
+    business_service: "BSV-01"
+    business_process: "BP-01"
+    requirements: ["R-01", "R-02", "R-03", "NFR-01", "NFR-02"]
+    scenarios: ["AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "AC-07", "AC-08", "AC-09", "AC-10", "AC-11", "AC-12", "AC-13"]
+    rules: ["BR-01", "BR-02", "BR-03", "BR-04", "BR-05"]
+    data_objects: ["DO-Device", "DO-Measurement", "DO-Alert"]
+  - operation_id: "submitPilotMeasurement"
+    contract: "API-Pilot"
+    contract_element: "C-01"
+    application_service: "AS-01, AS-05"
+    provided_by_component: "CMP-Monitoring"
+    business_service: "BSV-01, BSV-04"
+    business_process: "BP-01, BP-04"
+    requirements: ["R-01", "R-02", "R-03", "R-08"]
+    scenarios: ["AC-18", "AC-19", "AC-21"]
+    rules: ["BR-01", "BR-02", "BR-03", "BR-04", "BR-05", "BR-12", "BR-13"]
+    data_objects: ["DO-Device", "DO-Measurement", "DO-Alert", "DO-Incident"]
+  - operation_id: "readPilotState"
+    contract: "API-Pilot"
+    contract_element: "C-02"
+    application_service: "AS-07, AS-04"
+    provided_by_component: "CMP-Monitoring, CMP-Workflow"
+    business_service: "BSV-01 až BSV-05"
+    business_process: "BP-01 až BP-05"
+    requirements: ["R-07", "NFR-04"]
+    scenarios: ["AC-17", "AC-22"]
+    rules: ["BR-09", "BR-10"]
+    data_objects: ["DO-Device", "DO-Measurement", "DO-Alert", "DO-Assessment", "DO-WorkOrder", "DO-Incident", "DO-Review", "DO-ConfigurationProposal", "DO-ConfigurationLog", "DO-WorkflowLog"]
+  - operation_id: "applyWorkflowAction"
+    contract: "API-Pilot"
+    contract_element: "C-03"
+    application_service: "AS-02, AS-03, AS-04, AS-05, AS-06"
+    provided_by_component: "CMP-Workflow, CMP-Monitoring (AS-02 otvorené, OQ-03)"
+    business_service: "BSV-01 až BSV-05"
+    business_process: "BP-01 až BP-05"
+    requirements: ["R-04", "R-05", "R-06", "R-07", "R-08", "R-09", "NFR-03"]
+    scenarios: ["AC-14", "AC-15", "AC-16", "AC-17", "AC-18", "AC-20", "AC-21", "AC-22"]
+    rules: ["BR-06", "BR-07", "BR-08", "BR-11", "BR-13", "BR-14", "BR-15", "BR-16"]
+    data_objects: ["DO-Assessment", "DO-WorkOrder", "DO-Review", "DO-Incident", "DO-ConfigurationProposal", "DO-ConfigurationLog", "DO-WorkflowLog"]

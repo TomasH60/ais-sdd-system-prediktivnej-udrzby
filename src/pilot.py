@@ -10,7 +10,7 @@ from .bs01 import IDENTIFIER, MonitoringService, RequestError, is_vibration
 
 
 ROLES = {"operator", "manager", "technician"}
-DEVICE_NAMES = {"CNC-ISEL": "CNC fréza Isel", "CNC-KONNECNY": "CNC fréza Konnečný"}
+DEVICE_NAMES = {"CNC-ISEL": "CNC fréza Isel", "CNC-KONECNY": "CNC fréza Konečný"}
 
 
 def utc_now():
@@ -432,7 +432,7 @@ ACTIONS = {
         ("approve", "manager"), ("decline", "manager"), ("resubmit", "operator"), ("start", "operator"),
         ("complete", "operator"), ("close", "manager"), ("reopen", "manager"),
     )},
-    "review_create": ("technician", "BS-03", Pilot.review_create),
+    "review_create": ("manager", "BS-03", Pilot.review_create),
     "review_approve": ("manager", "BS-03", Pilot.review_approve),
     **{f"incident_{suffix}": (role, "BS-04", Pilot.incident_progress) for suffix, role in (
         ("inspect", "operator"), ("report", "operator"), ("diagnose", "technician"),

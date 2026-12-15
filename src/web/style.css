@@ -23,16 +23,13 @@ a { color: var(--blue); }
 :focus-visible { outline: 3px solid #6f91ec; outline-offset: 3px; }
 .sidebar { background: #15243b; color: #eaf0fa; padding: 27px 15px 20px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
 .brand { display: flex; align-items: center; gap: 12px; margin: 0 9px 41px; font-size: 17px; font-weight: 750; letter-spacing: -.025em; color: white; text-decoration: none; }
-.brand-icon { display: grid; place-items: center; border-radius: 12px; background: #d9e7ff; width: 43px; height: 43px; color: #2154cc; font-size: 36px; line-height: 1; }
-.brand small, .sidebar nav small, .workspace small { display: block; font-size: 11px; color: #a9bad1; margin-top: 3px; font-weight: 500; letter-spacing: .01em; }
+.brand small, .sidebar nav small { display: block; font-size: 11px; color: #a9bad1; margin-top: 3px; font-weight: 500; letter-spacing: .01em; }
 .nav-caption { color: #a9bad1; font-size: 10px; font-weight: 800; letter-spacing: .12em; margin: 0 10px 11px; }
 nav { display: grid; gap: 5px; }
 nav a { display: flex; align-items: center; gap: 11px; color: #d9e3f2; font-weight: 650; text-decoration: none; padding: 10px 11px; border: 1px solid transparent; border-radius: 10px; }
 nav a:hover, nav a[aria-current="page"] { color: white; background: #253b5b; border-color: #3a5278; }
 nav a[aria-current="page"] small { color: #bdcfff; }
 .nav-icon { color: #b9ceff; font-size: 20px; width: 23px; text-align: center; flex-shrink: 0; }
-.workspace { display: flex; gap: 11px; align-items: center; margin-top: auto; padding: 12px; background: #1d304b; border: 1px solid #324763; border-radius: 10px; font-weight: 650; }
-.status-light { width: 8px; height: 8px; background: #56d2ac; box-shadow: 0 0 0 4px #254752; border-radius: 50%; }
 main { min-width: 0; }
 .topbar { min-height: 72px; background: #fff; border-bottom: 1px solid var(--border); padding: 10px clamp(18px, 3.2vw, 46px); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .breadcrumb { display: flex; align-items: center; gap: 11px; color: var(--muted); font-size: 13px; }
@@ -112,8 +109,8 @@ dialog footer { display: flex; justify-content: end; gap: 9px; margin-top: 17px;
 @media (max-width: 1050px) { body { grid-template-columns: 202px minmax(0, 1fr); } .sidebar { padding-inline: 10px; } .grid { grid-template-columns: 1fr; } }
 @media (max-width: 680px) {
   body { display: block; } .sidebar { position: static; height: auto; padding: 14px 12px; }
-  .brand { margin: 0 0 11px; } .brand-icon { width: 34px; height: 34px; }
-  .nav-caption, .workspace, .nav-icon, nav a small { display: none; }
+  .brand { margin: 0 0 11px; }
+  .nav-caption, .nav-icon, nav a small { display: none; }
   nav { display: flex; flex-wrap: wrap; gap: 4px; } nav a { font-size: 12px; padding: 6px; }
   .topbar { min-height: 55px; } .topbar .avatar { display: none; }
   .content { padding-top: 21px; } .page-heading { align-items: flex-start; flex-direction: column; }

@@ -66,7 +66,7 @@ class PilotServer(ThreadingHTTPServer):
 def main():
     parser = argparse.ArgumentParser(description="Lokálny webový pilot prediktívnej údržby.")
     parser.add_argument("--db", type=Path, default=Path("pilot-v2.sqlite3"))
-    parser.add_argument("--config", type=Path, default=ROOT / "generated" / "demo-devices.json")
+    parser.add_argument("--config", type=Path, default=ROOT / "config" / "demo-devices.json")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--empty", action="store_true", help="Spusti bez syntetických ukážkových meraní.")
     args = parser.parse_args()
