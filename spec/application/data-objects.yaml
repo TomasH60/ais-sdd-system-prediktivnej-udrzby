@@ -1,0 +1,69 @@
+# Data Objects pilotu v2.0 bez databázového návrhu.
+# Stav: draft. Význam vychádza zo slovníka (glossary.md), pravidiel BR-01 až BR-16 a kontraktov C-01 až C-03.
+# owner_component ostáva null, kým človek nerozhodne OQ-02; neodhaduje sa podľa kódu.
+version: "2.0"
+status: "draft"
+reviewed_by: null
+
+data_objects:
+  - id: "DO-Device"
+    name: "Zariadenie"
+    meaning: "Monitorovaný stroj so stabilným ID, limitom vibrácií, fyzikálnym maximom a intervalom príjmu meraní."
+    owner_component: null
+    rules: ["BR-02", "BR-12", "BR-15"]
+    sensitive_data: null   # neurčené, OQ-05
+  - id: "DO-Measurement"
+    name: "Meranie"
+    meaning: "Jedna hodnota vibrácií v mm/s s measurement_id, zariadením, časom merania v UTC a uloženým výsledkom spracovania."
+    owner_component: null
+    rules: ["BR-01", "BR-02", "BR-04", "BR-05"]
+    sensitive_data: null   # neurčené, OQ-05
+  - id: "DO-Alert"
+    name: "Upozornenie"
+    meaning: "Podnet vytvorený pri treťom prekročení v sérii s odkazom na spúšťacie meranie, hodnotou, limitom, popisom a odporúčaním."
+    owner_component: null
+    rules: ["BR-03", "BR-05"]
+    sensitive_data: null   # neurčené, OQ-05
+  - id: "DO-Assessment"
+    name: "Posúdenie upozornenia"
+    meaning: "Rozhodnutie obsluhy o potvrdení alebo vyvrátení odchýlky so zisteniami a časom."
+    owner_component: null
+    rules: ["BR-06"]
+    sensitive_data: null   # neurčené, OQ-05
+  - id: "DO-WorkOrder"
+    name: "Servisný zásah"
+    meaning: "Návrh, schválenie, realizácia a uzavretie zásahu vrátane príčiny, dielov, odstávky a rozhodnutia o návrate do výroby."
+    owner_component: null
+    rules: ["BR-07", "BR-08"]
+    sensitive_data: null   # neurčené, OQ-05
+  - id: "DO-Incident"
+    name: "Incident monitorovania"
+    meaning: "Obdobie bez platného monitorovania pre výpadok alebo nevierohodnú hodnotu s kontrolou, diagnózou, plánom a obnovou."
+    owner_component: null
+    rules: ["BR-12", "BR-13"]
+    sensitive_data: null   # neurčené, OQ-05
+  - id: "DO-Review"
+    name: "Hodnotenie účinnosti"
+    meaning: "Hodnotenie za obdobie a zariadenie s nemennou snímkou ukazovateľov, zisteniami a odporúčaním."
+    owner_component: null
+    rules: ["BR-09", "BR-10", "BR-11"]
+    sensitive_data: null   # neurčené, OQ-05
+  - id: "DO-ConfigurationProposal"
+    name: "Návrh konfigurácie"
+    meaning: "Požiadavka na zaradenie zariadenia alebo zmenu pravidiel a jej priebeh až po aktiváciu."
+    owner_component: null
+    rules: ["BR-11", "BR-14"]
+    sensitive_data: null   # neurčené, OQ-05
+  - id: "DO-ConfigurationLog"
+    name: "Audit konfigurácie"
+    meaning: "Záznam aktivácie s dôvodom, časom, rolou a pôvodnými aj novými hodnotami."
+    owner_component: null
+    rules: ["BR-15"]
+    sensitive_data: null   # neurčené, OQ-05
+  - id: "DO-WorkflowLog"
+    name: "Záznam pracovného kroku"
+    meaning: "Záznam úspešného pracovného kroku s oblasťou, záznamom, rolou a časom."
+    owner_component: null
+    rules: ["BR-16"]
+    quality_requirements: ["NFR-03"]
+    sensitive_data: null   # neurčené, OQ-05

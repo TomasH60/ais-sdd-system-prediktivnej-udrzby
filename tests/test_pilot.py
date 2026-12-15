@@ -20,7 +20,7 @@ class PilotTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.database = Path(directory.name) / "pilot.sqlite3"
         self.now = datetime(2026, 12, 13, 10, tzinfo=timezone.utc)
-        self.config = {"CNC-ISEL": 4.5, "CNC-KONNECNY": 7.0}
+        self.config = {"CNC-ISEL": 4.5, "CNC-KONECNY": 7.0}
         self.pilot = Pilot(self.database, self.config, clock=lambda: self.now)
         self.next_id = 1
 
@@ -87,7 +87,11 @@ class PilotTests(unittest.TestCase):
         alert = self.confirm_alert()
         self.complete_order(self.create_order(alert))
         self.complete_order(self.create_order())
-        review = self.act("review_create", "technician", device_id="CNC-ISEL", date_from="2026-12-13",
+        with self.assertRaises(RequestError) as error:
+            self.act("review_create", "technician", device_id="CNC-ISEL", date_from="2026-12-13",
+                     date_to="2026-12-13", operating_hours=200, notes="Rola mimo BS-03.", recommendation="Žiadna.")
+        self.assertEqual(error.exception.status, 403)
+        review = self.act("review_create", "manager", device_id="CNC-ISEL", date_from="2026-12-13",
                           date_to="2026-12-13", operating_hours=200, notes="Dve urgentné opravy.",
                           recommendation="Overiť nastavenie limitu.")
         self.act("review_approve", "manager", id=review)
@@ -96,7 +100,7 @@ class PilotTests(unittest.TestCase):
         snapshot = json.loads(result["metrics"])
         self.assertEqual((snapshot["confirmed_percent"], snapshot["unwarned_failures"],
                           snapshot["unplanned_minutes_per_100h"], snapshot["repeated_failures"]), (100, 1, 60, 1))
-        filtered = self.pilot.view({"device_id": ["CNC-KONNECNY"], "from": ["2026-12-12"], "to": ["2026-12-12"]})
+        filtered = self.pilot.view({"device_id": ["CNC-KONECNY"], "from": ["2026-12-12"], "to": ["2026-12-12"]})
         self.assertEqual((filtered["measurements"], filtered["period_alerts"], filtered["metrics"]["completed"]), ([], [], 0))
 
     def test_timeout_creates_single_incident_and_restores_after_verified_reading(self):
@@ -132,7 +136,7 @@ class PilotTests(unittest.TestCase):
         self.assertFalse(state["alerts"])
 
     def test_approved_configuration_changes_live_limits_and_audit(self):
-        review = self.act("review_create", "technician", device_id="CNC-ISEL", date_from="2026-12-13",
+        review = self.act("review_create", "manager", device_id="CNC-ISEL", date_from="2026-12-13",
                           date_to="2026-12-13", operating_hours=0, notes="Overenie limitu",
                           recommendation="Upraviť limit na 6")
         self.act("review_approve", "manager", id=review)

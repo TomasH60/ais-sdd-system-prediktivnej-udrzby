@@ -1,0 +1,51 @@
+# Technologický kontext lokálneho pilotu v2.0.
+# Stav: draft. Technologické voľby pochádzajú z ADR-02 a ADR-04 (oba v stave proposed) a z NFR-02.
+# Cieľová produkčná technológia (brána, MQTT, TLS, hosting) je podľa ADR-04 mimo pilotu
+# a v tomto súbore sa nenavrhuje.
+version: "2.0"
+status: "draft"
+reviewed_by: null
+
+technology_context:
+  status: "applicable"
+  reason: >
+    Pilot závisí od súborovej databázy SQLite (transakcie BEGIN IMMEDIATE pre NFR-01 a BR-04),
+    od HTTP servera viazaného na IPv4 loopback (NFR-02) a od interpretera Pythonu
+    so štandardnou knižnicou bez ďalších balíčkov (ADR-04).
+
+nodes:
+  - id: "NODE-LocalPilot"
+    name: "Lokálny počítač demonštrácie"
+    note: "Jediný uzol pilotu; dostupný iba cez 127.0.0.1 (NFR-02)."
+
+system_software:
+  - id: "SSW-Python"
+    name: "Interpreter Python 3.11 alebo novší so štandardnou knižnicou"
+    host_node: "NODE-LocalPilot"
+    provides_services: ["TS-AppExecution", "TS-HttpServing"]
+    decision: "ADR-04 (proposed); minimálna verzia z README"
+  - id: "SSW-SQLite"
+    name: "SQLite (modul sqlite3 štandardnej knižnice)"
+    host_node: "NODE-LocalPilot"
+    provides_services: ["TS-TransactionalStorage"]
+    decision: "ADR-02 (proposed)"
+  - id: "SSW-Browser"
+    name: "Webový prehliadač"
+    host_node: "NODE-LocalPilot"
+    provides_services: ["TS-WebAccess"]
+    decision: "ADR-04 (proposed); konkrétny prehliadač nie je určený"
+
+technology_services:
+  - id: "TS-AppExecution"
+    used_by: ["CMP-Api", "CMP-Monitoring", "CMP-Workflow", "CMP-Poller"]
+  - id: "TS-HttpServing"
+    used_by: ["CMP-Api", "CMP-Web"]
+  - id: "TS-TransactionalStorage"
+    used_by: ["CMP-Monitoring", "CMP-Workflow"]
+  - id: "TS-WebAccess"
+    used_by: ["CMP-Web"]
+
+constraints:
+  - "HTTP rozhranie počúva výhradne na 127.0.0.1 (NFR-02, AC-09)."
+  - "Zápis merania a výsledku prebieha v jednej transakcii (NFR-01, BR-04)."
+  - "Periodická kontrola beží každých 15 sekúnd (BR-12)."

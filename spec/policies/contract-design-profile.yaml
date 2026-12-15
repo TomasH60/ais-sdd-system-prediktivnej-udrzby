@@ -1,0 +1,23 @@
+# Contract design profile projektu.
+# Stav: draft. Pravidlá sú zapísané podľa existujúcich kontraktov C-01 až C-03
+# (contracts/proposed/openapi.yaml v1.1 a pilot-api.yaml v2.0). Nie sú schválené;
+# AI ich nesmie považovať za rozhodnutie projektu, kým approved_by nie je vyplnené človekom.
+contract_design_profile:
+  status: "draft"
+  approved_by: null
+  http:
+    specification: "OpenAPI 3.1.0"
+    contract_id_extension: "x-contract-id (C-xx)"
+    naming:
+      operation_ids: "lowerCamelCase"
+      json_fields: "snake_case"
+    date_time: "UTC s presnosťou na sekundy, formát YYYY-MM-DDTHH:MM:SSZ (BR-01)"
+    errors: 'JSON objekt {"error": "<pomenovaný_kód>"} so zodpovedajúcim HTTP stavom'
+    idempotency: "measurement_id; identické opakovanie vráti uložený výsledok, odlišný obsah 409 (BR-04)"
+    request_limits: "telo merania najviac 4096 bajtov, application/json (C-01)"
+  events: "not applicable – pilot nepoužíva udalosti (ADR-02, ADR-04)"
+  security:
+    authentication: "žiadna; pilot je dostupný iba na 127.0.0.1 (NFR-02, ADR-04)"
+    authorization: "simulovaná rola v hlavičke X-Demo-Role, overovaná serverom pre každý krok C-03 (BR-16)"
+  compatibility:
+    breaking_change: "human decision required"

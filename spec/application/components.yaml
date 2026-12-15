@@ -1,0 +1,52 @@
+# Application Structure pilotu v2.0.
+# Stav: draft. Komponenty a ich zodpovednosti sú prevzaté z architecture/views/pilot-components.puml
+# a ADR-04 (stav proposed). ID CMP-* sú nové návrhy; prefix AC je v projekte obsadený akceptačnými scenármi.
+# Vlastníctvo dátových objektov a povolené závislosti nad rámec šípok diagramu nie sú v podkladoch určené
+# a ostávajú otvorené (OQ-02, OQ-03). Neodhadujú sa.
+version: "2.0"
+status: "draft"
+reviewed_by: null
+source_view: "spec/architecture/views/pilot-components.puml"
+
+application_components:
+  - id: "CMP-Web"
+    name: "Web (BS-01 až BS-05)"
+    responsibility: "Sprístupní päť scenárov z jednej navigácie a pracovné kroky podľa zvolenej roly (NFR-04)."
+    provides_services: []
+    uses_services: ["AS-07", "AS-02", "AS-03", "AS-04", "AS-05", "AS-06"]
+    allowed_dependencies: ["CMP-Api"]   # šípka Web --> API v diagrame
+    requirements: ["NFR-04"]
+
+  - id: "CMP-Api"
+    name: "HTTP API (C-01 až C-03)"
+    responsibility: "Hranica pilotu: prijíma merania a pracovné kroky, overuje rolu a stav pred zápisom (NFR-03, BR-16)."
+    provides_interfaces: ["C-01", "C-02", "C-03"]
+    allowed_dependencies: ["CMP-Monitoring", "CMP-Workflow"]   # šípky API --> Monitoring, API --> Workflow
+    requirements: ["R-03", "NFR-02", "NFR-03"]
+
+  - id: "CMP-Monitoring"
+    name: "Vyhodnotenie vibrácií a incidenty"
+    responsibility: "Vyhodnocuje merania podľa limitu zariadenia, vytvára upozornenia a otvára a ukončuje incidenty monitorovania."
+    provides_services: ["AS-01", "AS-05"]
+    allowed_dependencies: []
+    requirements: ["R-01", "R-02", "R-03", "R-08", "NFR-01"]
+
+  - id: "CMP-Workflow"
+    name: "Zásahy, hodnotenia a konfigurácie"
+    responsibility: "Riadi pracovné postupy zásahov, hodnotení a zmien konfigurácie a ich stavové prechody."
+    provides_services: ["AS-03", "AS-04", "AS-06"]
+    allowed_dependencies: []
+    requirements: ["R-05", "R-06", "R-07", "R-09", "NFR-03"]
+
+  - id: "CMP-Poller"
+    name: "Periodická kontrola"
+    responsibility: "Periodicky kontroluje príjem meraní podľa intervalu zariadenia (BR-12)."
+    uses_services: ["AS-05"]
+    allowed_dependencies: ["CMP-Monitoring"]   # šípka Poller --> Monitoring
+    requirements: ["R-08"]
+
+open_questions:
+  - id: "OQ-02"
+    question: "Ktorý komponent vlastní dátové objekty zariadenia a meraní? Diagram ukazuje spoločné úložisko, do ktorého zapisujú Monitoring aj Workflow (aktivácia konfigurácie mení limity zariadenia)."
+  - id: "OQ-03"
+    question: "Ktorý komponent poskytuje posúdenie upozornenia (AS-02, R-04)? Diagram ho nepriraďuje ani k Monitoring, ani k Workflow."

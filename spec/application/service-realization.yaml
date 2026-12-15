@@ -1,0 +1,71 @@
+# Application Usage a Service Realization pilotu v2.0.
+# Stav: draft. Aplikačné služby AS-* sú nové návrhy odvodené z kontraktov C-01 až C-03
+# (contracts/proposed/) a požiadaviek R-01 až R-09. Väzby na business procesy a služby sú
+# z business/actors-processes.yaml. Potvrdenie voči modelu v Sparx EA: OQ-01.
+version: "2.0"
+status: "draft"
+reviewed_by: null
+
+application_services:
+  - id: "AS-01"
+    name: "Príjem a vyhodnotenie meraní"
+    interface: "C-01"
+    provided_by_components: ["CMP-Monitoring"]
+    requirements: ["R-01", "R-02", "R-03", "NFR-01"]
+  - id: "AS-02"
+    name: "Posúdenie upozornení"
+    interface: "C-03 (assess)"
+    provided_by_components: []   # OQ-03
+    requirements: ["R-04"]
+  - id: "AS-03"
+    name: "Plánovanie, schvaľovanie a evidencia zásahov"
+    interface: "C-03 (order_*)"
+    provided_by_components: ["CMP-Workflow"]
+    requirements: ["R-05", "R-06"]
+  - id: "AS-04"
+    name: "Hodnotenie účinnosti údržby"
+    interface: "C-02, C-03 (review_*)"
+    provided_by_components: ["CMP-Workflow"]
+    requirements: ["R-07"]
+  - id: "AS-05"
+    name: "Správa incidentov monitorovania"
+    interface: "C-01 (422), C-03 (incident_*)"
+    provided_by_components: ["CMP-Monitoring"]
+    requirements: ["R-08"]
+  - id: "AS-06"
+    name: "Riadená konfigurácia monitorovania"
+    interface: "C-03 (proposal_*)"
+    provided_by_components: ["CMP-Workflow"]
+    requirements: ["R-09", "NFR-03"]
+  - id: "AS-07"
+    name: "Prehľad stavu pilotu"
+    interface: "C-02"
+    provided_by_components: ["CMP-Monitoring", "CMP-Workflow"]
+    requirements: ["NFR-04"]
+
+service_realization:
+  - business_service: "BSV-01"
+    used_by_roles: ["ROLE-Operator"]
+    realized_by_business_processes: ["BP-01"]
+    supported_by_application_services: ["AS-01", "AS-02", "AS-07"]
+    requirements: ["R-01", "R-02", "R-03", "R-04"]
+  - business_service: "BSV-02"
+    used_by_roles: ["ROLE-Operator", "ROLE-Manager"]
+    realized_by_business_processes: ["BP-02"]
+    supported_by_application_services: ["AS-03", "AS-07"]
+    requirements: ["R-05", "R-06"]
+  - business_service: "BSV-03"
+    used_by_roles: ["ROLE-Manager"]
+    realized_by_business_processes: ["BP-03"]
+    supported_by_application_services: ["AS-04", "AS-07"]
+    requirements: ["R-07"]
+  - business_service: "BSV-04"
+    used_by_roles: ["ROLE-Operator", "ROLE-Technician", "ROLE-Manager"]
+    realized_by_business_processes: ["BP-04"]
+    supported_by_application_services: ["AS-01", "AS-05", "AS-07"]
+    requirements: ["R-08"]
+  - business_service: "BSV-05"
+    used_by_roles: ["ROLE-Manager", "ROLE-Technician", "ROLE-Operator"]
+    realized_by_business_processes: ["BP-05"]
+    supported_by_application_services: ["AS-06", "AS-07"]
+    requirements: ["R-09"]

@@ -1,0 +1,28 @@
+# Implementation and Migration context.
+# Stav: draft. Balíky práce sú prevzaté iba podľa názvu z aktuálneho harmonogramu tímu
+# (harmonogram-gantt.tex mimo repozitára). Plateaus, deliverables a väzby na požiadavky sú v modeli
+# v Sparx EA a do balíka ešte neboli prenesené (OQ-07). Termíny a prácnosť sem nepatria.
+status: "draft"
+reviewed_by: null
+
+implementation:
+  current_plateau: null   # AS-IS plateau z modelu, OQ-07
+  target_plateau: null    # TO-BE plateau z modelu, OQ-07
+  work_packages:
+    - id: "WP0"
+      name: "Vývoj aplikácie"
+      delivers: []
+      realizes_requirements: []   # SDD výsek R-01 až R-09 pravdepodobne patrí sem; potvrdiť, OQ-07
+    - id: "WP1"
+      name: "Pilotné nasadenie na lise"
+      delivers: []
+      realizes_requirements: []
+    - id: "WP2"
+      name: "Rozšírenie na ostatné stroje"
+      delivers: []
+      realizes_requirements: []
+    - id: "WP3"
+      name: "Školenie a spustenie"
+      delivers: []
+      realizes_requirements: []
+  deliverables: []

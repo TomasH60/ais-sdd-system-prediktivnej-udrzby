@@ -11,11 +11,11 @@ Dôvod zmeny je obmedziť upozornenia na krátke výkyvy vibrácií. Požiadavka
 
 | Artefakt | Úprava |
 | --- | --- |
-| [Požiadavka](../spec/requirements/bs-01.yaml) a [pravidlá](../spec/domain/rules.yaml) | R-02 v1.1, upravené BR-03, nové BR-05 pre poradie, oddelenie zariadení a reset. |
-| [Rozhodnutie ADR-03](../spec/decisions/ADR-03.md) | Posúdenie alternatív, výber poradia uloženia a správanie po reštarte. |
-| [Sekvencia](../spec/architecture/sequence.puml) a [OpenAPI](../spec/contracts/openapi.yaml) | Kontrola nedávnych meraní v transakcii. Odpoveď `alert` je počas prvých dvoch prekročení `null`, aj keď `above_limit` je `true`. |
+| [Požiadavka](../spec/requirements/requirements.yaml) a [pravidlá](../spec/requirements/business-rules.yaml) | R-02 v1.1, upravené BR-03, nové BR-05 pre poradie, oddelenie zariadení a reset. |
+| [Rozhodnutie ADR-03](../spec/architecture/decisions/ADR-03.md) | Posúdenie alternatív, výber poradia uloženia a správanie po reštarte. |
+| [Sekvencia](../spec/architecture/views/sequence.puml) a [OpenAPI](../spec/contracts/proposed/openapi.yaml) | Kontrola nedávnych meraní v transakcii. Odpoveď `alert` je počas prvých dvoch prekročení `null`, aj keď `above_limit` je `true`. |
 | [Implementácia](../src/bs01.py) | Načítanie najviac troch posledných klasifikácií konkrétneho zariadenia zo SQLite a vyhodnotenie pred zápisom. |
-| [Scenáre](../spec/scenarios/bs-01.yaml), [trasovanie](../spec/traceability.yaml) a [testy](../tests/test_change_experiment.py) | AC-10 až AC-13 overujú hranicu tretej vzorky, reset, nezávislosť zariadení, reštart a opakované požiadavky. |
+| [Scenáre](../spec/stories/features/US-01.feature), [trasovanie](../spec/traceability/traceability.yaml) a [testy](../tests/test_change_experiment.py) | AC-10 až AC-13 overujú hranicu tretej vzorky, reset, nezávislosť zariadení, reštart a opakované požiadavky. |
 
 ## Zopakovať experiment
 

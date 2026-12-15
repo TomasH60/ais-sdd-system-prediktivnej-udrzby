@@ -1,0 +1,174 @@
+# Trasovacia matica špecifikácie v2.0.
+# Pri zosúladení so SDD_PROJECT_TEMPLATE_v4 sa doplnili väzby na business proces, aplikačné služby,
+# komponenty a user stories (stav draft, pozri spec/manifest.yaml) a cesty k modelom v architecture/views/.
+# Akceptačné scenáre AC-* sú zapísané v spec/stories/features/*.feature.
+version: "2.0"
+goal: G-01
+user_story: US-01
+business_scenarios: [BS-01, BS-02, BS-03, BS-04, BS-05]
+change: CH-01
+source_documents:
+  - AIS.pdf § 5.2–5.6, § 6.11–6.13 a § 8.1
+  - SDD_FIIT_STU_architect_v4.pdf slidy 18–27
+requirements:
+  R-01:
+    business_process: BP-01
+    application_services: [AS-01]
+    components: [CMP-Monitoring]
+    stories: [US-01]
+    rules: [BR-01, BR-02]
+    decisions: [ADR-01]
+    models: [architecture/views/components.puml, architecture/views/sequence.puml]
+    contracts: [C-01]
+    acceptance: [AC-01, AC-03, AC-04, AC-05, AC-08]
+  R-02:
+    business_process: BP-01
+    application_services: [AS-01]
+    components: [CMP-Monitoring]
+    stories: [US-01]
+    rules: [BR-03, BR-05]
+    decisions: [ADR-01, ADR-03]
+    models: [architecture/views/motivation.puml, architecture/views/sequence.puml]
+    contracts: [C-01]
+    acceptance: [AC-01, AC-02, AC-10, AC-11, AC-12, AC-13]
+  R-03:
+    business_process: BP-01
+    application_services: [AS-01]
+    components: [CMP-Api, CMP-Monitoring]
+    stories: [US-01]
+    rules: [BR-04]
+    decisions: [ADR-02]
+    models: [architecture/views/sequence.puml]
+    contracts: [C-01]
+    acceptance: [AC-06, AC-07, AC-08]
+  NFR-01:
+    business_process: BP-01
+    application_services: [AS-01]
+    components: [CMP-Monitoring]
+    stories: [US-01]
+    rules: [BR-04, BR-05]
+    decisions: [ADR-02, ADR-03]
+    models: [architecture/views/sequence.puml]
+    contracts: [C-01]
+    acceptance: [AC-06, AC-07, AC-13]
+  NFR-02:
+    business_process: BP-01
+    application_services: [AS-01]
+    components: [CMP-Api]
+    stories: [US-01]
+    rules: []
+    decisions: [ADR-02]
+    models: [architecture/views/components.puml]
+    contracts: [C-01]
+    acceptance: [AC-09]
+  R-04:
+    business_process: BP-01
+    application_services: [AS-02]
+    components: [neurčený (OQ-03)]
+    goal: G-01
+    user_story: US-01
+    rules: [BR-06]
+    decisions: [ADR-04]
+    models: [architecture/views/pilot-workflows.puml]
+    contracts: [C-02, C-03]
+    acceptance: [AC-14]
+  R-05:
+    business_process: BP-02
+    application_services: [AS-03]
+    components: [CMP-Workflow]
+    goal: G-02
+    user_story: US-02
+    rules: [BR-07, BR-08, BR-16]
+    decisions: [ADR-04]
+    models: [architecture/views/pilot-workflows.puml]
+    contracts: [C-02, C-03]
+    acceptance: [AC-15, AC-16]
+  R-06:
+    business_process: BP-02
+    application_services: [AS-03]
+    components: [CMP-Workflow]
+    goal: G-02
+    user_story: US-02
+    rules: [BR-08, BR-16]
+    decisions: [ADR-04]
+    models: [architecture/views/pilot-workflows.puml]
+    contracts: [C-02, C-03]
+    acceptance: [AC-15, AC-16]
+  R-07:
+    business_process: BP-03
+    application_services: [AS-04]
+    components: [CMP-Workflow]
+    goal: G-03
+    user_story: US-03
+    rules: [BR-09, BR-10, BR-11, BR-16]
+    decisions: [ADR-04]
+    models: [architecture/views/pilot-workflows.puml]
+    contracts: [C-02, C-03]
+    acceptance: [AC-17, AC-20]
+  R-08:
+    business_process: BP-04
+    application_services: [AS-01, AS-05]
+    components: [CMP-Monitoring, CMP-Poller]
+    goal: G-04
+    user_story: US-04
+    rules: [BR-12, BR-13, BR-16]
+    decisions: [ADR-04]
+    models: [architecture/views/pilot-components.puml, architecture/views/pilot-workflows.puml]
+    contracts: [C-01, C-02, C-03]
+    acceptance: [AC-18, AC-19]
+  R-09:
+    business_process: BP-05
+    application_services: [AS-06]
+    components: [CMP-Workflow]
+    goal: G-05
+    user_story: US-05
+    rules: [BR-14, BR-15, BR-16]
+    decisions: [ADR-04]
+    models: [architecture/views/pilot-workflows.puml]
+    contracts: [C-02, C-03]
+    acceptance: [AC-20, AC-21]
+  NFR-03:
+    business_process: BP-02 až BP-05
+    application_services: [AS-02 až AS-06]
+    components: [CMP-Api, CMP-Workflow]
+    stories: [US-02, US-05]
+    goal: G-05
+    rules: [BR-15, BR-16]
+    decisions: [ADR-04]
+    models: [architecture/views/pilot-components.puml]
+    contracts: [C-02, C-03]
+    acceptance: [AC-16, AC-20, AC-22]
+  NFR-04:
+    business_process: BP-01 až BP-05
+    application_services: [AS-07]
+    components: [CMP-Web, CMP-Api]
+    stories: [US-01, US-02, US-03, US-04, US-05]
+    goal: G-01
+    rules: []
+    decisions: [ADR-04]
+    models: [architecture/views/pilot-components.puml]
+    contracts: [C-01, C-02, C-03]
+    acceptance: [AC-22]
+acceptance_tests:
+  AC-01: [tests/test_bs01.py::MeasurementTests.test_at_or_below_limit]
+  AC-02: [tests/test_bs01.py::MeasurementTests.test_alert_matches_trigger]
+  AC-03: [tests/test_bs01.py::MeasurementTests.test_invalid_measurement]
+  AC-04: [tests/test_bs01.py::MeasurementTests.test_unknown_device]
+  AC-05: [tests/test_bs01.py::MeasurementTests.test_device_specific_limits]
+  AC-06: [tests/test_bs01.py::MeasurementTests.test_duplicate_and_conflict_after_restart]
+  AC-07: [tests/test_bs01.py::MeasurementTests.test_concurrent_retries]
+  AC-08: [tests/test_bs01.py::HTTPTests.test_http_success_and_replay, tests/test_bs01.py::HTTPTests.test_http_error_responses]
+  AC-09: [tests/test_bs01.py::HTTPTests.test_loopback_binding]
+  AC-10: [tests/test_change_experiment.py::ChangeExperimentTests.test_alert_only_on_third_in_arrival_order]
+  AC-11: [tests/test_change_experiment.py::ChangeExperimentTests.test_at_or_below_limit_resets_series]
+  AC-12: [tests/test_change_experiment.py::ChangeExperimentTests.test_series_isolated_and_ignores_rejected_or_replayed_requests]
+  AC-13: [tests/test_change_experiment.py::ChangeExperimentTests.test_series_survives_restart]
+  AC-14: [tests/test_pilot.py::PilotTests.test_assessment_is_traceable_and_read_only_after_recording]
+  AC-15: [tests/test_pilot.py::PilotTests.test_confirmed_alert_flows_into_closed_order]
+  AC-16: [tests/test_pilot.py::PilotTests.test_order_role_and_transition_checks]
+  AC-17: [tests/test_pilot.py::PilotTests.test_period_filter_and_saved_review_metrics]
+  AC-18: [tests/test_pilot.py::PilotTests.test_timeout_creates_single_incident_and_restores_after_verified_reading]
+  AC-19: [tests/test_pilot.py::PilotTests.test_implausible_value_is_excluded_from_warning_and_history]
+  AC-20: [tests/test_pilot.py::PilotTests.test_approved_configuration_changes_live_limits_and_audit]
+  AC-21: [tests/test_pilot.py::PilotTests.test_new_machine_accepts_readings_after_activation]
+  AC-22: [tests/test_pilot.py::PilotTests.test_http_serves_interface_and_guards_actor]
